@@ -1,0 +1,492 @@
+TRE Save Converter v3
+1.0 / 1.5 to 3.0.4/3.0.5 save file converter
+
+I built this for English 1.5 saves going to 3.0.4. It has been beta tested in 3.0.5. V3 also supports English 1.0 Johto saves. The output is the 3.0.4-format save; v3.1.0 has not been directly tested.
+
+Keep your original save. Import the converted .sav through your emulator's battery-save import, then check your Pokémon, bag, badges and story progress before you carry on.
+
+NEW IN V3
+- Added English v1.0 Johto support using the same verified battery-save structure as v1.5, with additional caught-location and Dex mappings.
+- Supports the observed gzip-compressed .svs emulator save-state format. Extracts and validates the embedded in-game battery save, not the live memory state or unsaved gameplay.
+- Added checked broad-area matches for Six Island, Goldenrod City, Route 53, Route 35, Ruins of Alph, Olivine City and Route 28 where new maps have split locations.
+- The old skeletal Aerodactyl and Kabutops Dex entries are matched to their parent National Dex entries. Two specific old boss-only seen entries with no target Dex number are explicitly reported as skipped. Unknown or caught entries without a target still stop conversion.
+- The save format cannot reliably distinguish v1.0 from v1.5 automatically. The original-version choice is recorded in the report, not used as evidence of ROM identity.
+- Campaign progress and the exact 3.1.0 ROM still need native testing. Keep the original file.
+
+FIXES IN V2
+- Fixed the offline loading bug. The loader was being given URL objects that the old file handler couldn't read, leaving it stuck on "Loading converter".
+- Startup now shows its current step and stops with an error if it cannot finish loading.
+- Uses the reference patcher's layout, colours, buttons and report box.
+- Adds a readable text change report as well as the detailed JSON report.
+- The change report records every carried-over Pokémon, ability/slot change, item ID/pouch, badge/story flag and progress counter. Skipped data and things that still need testing are listed separately.
+- Nidoking X with Adaptability becomes Sharpness when Adaptability is unavailable in the new version.
+
+POKÉMON
+- Your party and the original 14 boxes are carried over. Supported forms are matched to the new species list.
+- The player's name, trainer ID and secret ID are kept. Each Pokémon keeps its own OT name and full OT ID, even when it was stolen or traded. Nicknames, markings and personality values are kept too.
+- Experience, IVs, EVs, friendship, Pokérus, PP boosts, origin details, caught level and supported caught locations are carried over.
+- Caught-area IDs and their larger fields are moved into the new format. When the old location is split in the new game, the report records the chosen mapping and any uncertainty.
+- The Pokémon header, Poké Ball, mint/nature, ability and obedience bits are repacked for the new version. New fields without a 1.5 equivalent start unset.
+- Mint changes are kept, including their effect on the Pokémon's nature and party stats.
+- Party levels and stats are recalculated using the new base stats and experience tables. Current damage is adjusted for the new HP. Fainted Pokémon stay fainted.
+- Moves keep their IDs. Every move's behaviour has not been checked.
+- Box names, wallpapers and the selected box are kept. The extra boxes start empty.
+
+ABILITIES
+- The converter follows the saved ability, even if it has moved to another slot in the new version.
+- Normal Nidoking and Nidoqueen keep Sheer Force. Abra, Kadabra and Alakazam keep Magic Guard. Shellder and Cloyster keep Skill Link. These are examples where copying the old slot alone would give the wrong ability.
+- When an old ability is gone, the new game's replacement in that slot is used and listed in the report. If the slot is empty, the first defined ability is reported as the game's fallback.
+- Nidoking X has a specific rule: unavailable Adaptability becomes Sharpness.
+- The full list of different ability tables follows these notes. Your own conversion report lists the ability used by each of your Pokémon.
+
+ITEMS AND MONEY
+- Bag items, held items, the registered item and PC items are matched to their new IDs.
+- Bag items go into the new game's correct pouches. Quantities are kept, including Escape Ropes.
+- Money, coins and bag quantities are re-encrypted with the new save's key.
+- All 254 TM/HM move assignments match between the checked versions.
+- Some item effects differ in the new game. The report includes known differences for items actually present in your bag. This includes the highest-level candy's changed level range.
+- Unknown items, duplicate mapped bag stacks or an overfilled target pouch stop conversion. They are not silently thrown away or merged.
+
+BADGES AND STORY PROGRESS
+- Checked badge awards are moved to the new badge list.
+- Some Kanto and Hoenn badge bits were shared in 1.5. The converter carries over the checked Kanto ownership; it doesn't assume those same bits prove extra Hoenn badges.
+- Badge counts and wording on the Trainer Card come from the ROM. The ROM's badge display fix is separate from changing badge data in a save.
+- Story flags, NPC visibility flags, trainer battle flags and progress counters are matched to their new locations.
+- A flag can be written to more than one new flag when its old shared uses have been checked. The report lists these split mappings.
+- Trainer battle flags use the inspected trainer-range offset. Their numbering is assumed stable and still needs campaign testing.
+- Some story flags use matches inferred from nearby checked flags. These are marked in the report and still need playtesting.
+- Unknown, ambiguous, blocked and retired active flags/counters are skipped and listed. A match into the badge range is refused unless that badge mapping has been checked.
+- Matched zero-valued counters are copied too. This clears matching template state rather than leaving unrelated progress behind.
+- Conflicting source counters stop conversion rather than overwriting one another.
+- Shared regional counters are carried over only for the checked matching use. Separate regional progress cannot always be recovered from a shared 1.5 value.
+
+POKÉDEX AND RECORDS
+- Seen and caught entries are matched by Pokémon to the new Pokédex numbers.
+- All 52 original game statistics are moved and re-encrypted. The new game's extra statistic keeps its fresh-save value.
+- Play time is kept. Pokédex display preferences and other target settings keep the fresh-save defaults.
+
+LOCATION, TILES AND CLOCK
+- The current map and position, continue/return points, last healing point and escape location are matched to the new maps.
+- Map coordinates are adjusted where the checked map layouts moved. Warp IDs are matched where possible. If no unique warp can be found, the converted saved coordinates are used and the report says so.
+- If the old position no longer fits, a valid target-map point is used and listed in the report.
+- Old tile-cache data is cleared so the map and NPCs reload properly. This covers rooms without NPCs, including elevators. Temporary tile edits reset as they would when leaving and re-entering a map.
+- The saved player object is rebuilt and stale NPC records are cleared.
+- The native on-foot player sprite is remapped. Other movement states still need testing.
+- Clock data and its initialized flag are moved together when the source clock is initialized.
+- If you get stuck in a build with the debug menu, Start + R opens it. Its warp option can move you to another tile or map.
+
+SAVE FORMAT AND CHECKS
+- The latest valid source save sections are selected and written into the new section layout.
+- Save-block offsets, expanded storage positions, section checksums, Pokémon checksums and the save counter are rebuilt.
+- Your original file is not overwritten. The output is a new 128 KiB save; the report includes the source and output hashes.
+- Trainer identity, Pokémon count/checksums, OT details, nicknames, box names/wallpapers, money and coins are checked before an output is offered.
+- Settings and new fields without an old equivalent keep the fresh target save's defaults. A fresh target template is included in the HTML; you don't need to upload one.
+
+NOT COVERED YET
+- Mail and some expanded save structures are not fully migrated. Attached mail stops conversion.
+- Unknown packed Pokémon fields, nonzero sheen and unsupported ribbon/origin data stop conversion rather than being discarded.
+- Unknown species, forms, items, caught locations and unmapped active Pokédex entries stop conversion, except the two checked seen-only boss forms with no target Dex entry (listed in the report).
+- Full campaign progression, every trainer flag, every move's behaviour and unusual movement states still need testing.
+- Daycare isn't migrated; it isn't used in this game.
+
+READING YOUR REPORT
+- "Changes" lists values moved to new IDs/slots or rebuilt in the new format.
+- "Kept as-is" lists values carried over unchanged, such as OT details, matching abilities and quantities.
+- "Skipped" lists active old data that couldn't safely be carried over.
+- "Things to check" lists inferred matches and other unverified cases. These aren't all skipped: some were transferred and need testing.
+- The text report is the readable change list. The detailed JSON report keeps the raw mappings and checks for debugging.
+
+
+ABILITY TABLE CHANGES — 1.5 TO 3.0.4
+
+387 matched species/forms have different ability slots. These are table differences, not a list of changes made to every save. Your own report lists what happened to each Pokémon.
+
+Each line shows the three old slots, then the three new slots. If your saved ability still exists, the converter keeps it and uses its new slot. If it has gone, the replacement is listed in your report.
+
+- Bulbasaur: Overgrow / Chlorophyll / Chlorophyll → Overgrow / Thick Fat / Chlorophyll; the old abilities can all be kept.
+- Ivysaur: Overgrow / Chlorophyll / Chlorophyll → Overgrow / Thick Fat / Chlorophyll; the old abilities can all be kept.
+- Venusaur: Overgrow / Chlorophyll / Chlorophyll → Overgrow / Thick Fat / Chlorophyll; the old abilities can all be kept.
+- Charmander: Blaze / Solar Power / Solar Power → Blaze / Tough Claws / Solar Power; the old abilities can all be kept.
+- Charmeleon: Blaze / Solar Power / Solar Power → Blaze / Tough Claws / Solar Power; the old abilities can all be kept.
+- Charizard: Blaze / Solar Power / Solar Power → Blaze / Tough Claws / Solar Power; the old abilities can all be kept.
+- Squirtle: Torrent / Rain Dish / Rain Dish → Torrent / Shell Armor / Rain Dish; the old abilities can all be kept.
+- Wartortle: Torrent / Rain Dish / Rain Dish → Torrent / Shell Armor / Rain Dish; the old abilities can all be kept.
+- Blastoise: Torrent / Rain Dish / Rain Dish → Torrent / Shell Armor / MegaLauncher; no longer available: Rain Dish.
+- Butterfree: CompoundEyes / unused / Tinted Lens → CompoundEyes / Magic Guard / Tinted Lens; the old abilities can all be kept.
+- Beedrill: Swarm / unused / Sniper → Swarm / Adaptability / Sniper; the old abilities can all be kept.
+- Pidgeotto: Keen Eye / Tangled Feet / Big Pecks → Keen Eye / Tough Claws / Big Pecks; no longer available: Tangled Feet.
+- Pidgeot: Keen Eye / Tangled Feet / Big Pecks → Keen Eye / Tough Claws / Big Pecks; no longer available: Tangled Feet.
+- Rattata: Hustle / Guts / Hustle → Run Away / Guts / Hustle; the old abilities can all be kept.
+- Raticate: Hustle / Guts / Hustle → Run Away / Guts / Hustle; the old abilities can all be kept.
+- Spearow: Keen Eye / Adaptability / Sniper → Keen Eye / unused / Sniper; no longer available: Adaptability.
+- Sandshrew: Sand Veil / Sand Rush / Sand Rush → Sand Veil / unused / Sand Rush; the old abilities can all be kept.
+- Sandslash: Sand Veil / Sand Rush / Sand Rush → Sand Veil / Tough Claws / Sand Rush; the old abilities can all be kept.
+- Nidoqueen: Sheer Force / Sheer Force / Sheer Force → Poison Point / Rivalry / Sheer Force; the old abilities can all be kept.
+- Nidoking: Sheer Force / Sheer Force / Sheer Force → Poison Point / Rivalry / Sheer Force; the old abilities can all be kept.
+- Clefable: Magic Guard / Magic Guard / Unaware → Cute Charm / Magic Guard / Unaware; the old abilities can all be kept.
+- Vulpix: Drought / Drought / Drought → Flash Fire / unused / Drought; the old abilities can all be kept.
+- Ninetales: Drought / Drought / Drought → Flash Fire / unused / Drought; the old abilities can all be kept.
+- Zubat: Inner Focus / Infiltrator / Infiltrator → Inner Focus / unused / Infiltrator; the old abilities can all be kept.
+- Golbat: Inner Focus / Infiltrator / Infiltrator → Inner Focus / unused / Infiltrator; the old abilities can all be kept.
+- Oddish: Chlorophyll / Effect Spore / Run Away → Chlorophyll / unused / Run Away; no longer available: Effect Spore.
+- Gloom: Chlorophyll / Effect Spore / Stench → Chlorophyll / unused / Stench; no longer available: Effect Spore.
+- Vileplume: Chlorophyll / Effect Spore / Effect Spore → Chlorophyll / unused / Effect Spore; the old abilities can all be kept.
+- Psyduck: Cloud Nine / Cloud Nine / Swift Swim → Damp / Cloud Nine / Swift Swim; the old abilities can all be kept.
+- Mankey: Vital Spirit / Defiant / Anger Point → Vital Spirit / Anger Point / Defiant; the old abilities can all be kept.
+- Primeape: Vital Spirit / Defiant / Anger Point → Vital Spirit / Anger Point / Defiant; the old abilities can all be kept.
+- Arcanine: Intimidate / Flash Fire / Justified → Intimidate / Flash Fire / Rock Head; no longer available: Justified.
+- Abra: Magic Guard / Magic Guard / Magic Guard → Synchronize / Inner Focus / Magic Guard; the old abilities can all be kept.
+- Kadabra: Magic Guard / Magic Guard / Magic Guard → Synchronize / Inner Focus / Magic Guard; the old abilities can all be kept.
+- Alakazam: Magic Guard / Magic Guard / Magic Guard → Synchronize / Inner Focus / Magic Guard; the old abilities can all be kept.
+- Ponyta: Reckless / Flash Fire / Flame Body → Run Away / Flash Fire / Flame Body; no longer available: Reckless.
+- Rapidash: Reckless / Flash Fire / Flame Body → Run Away / Flash Fire / Flame Body; no longer available: Reckless.
+- Slowpoke: Regenerator / Regenerator / Regenerator → Oblivious / Own Tempo / Regenerator; the old abilities can all be kept.
+- Slowbro: Regenerator / Regenerator / Regenerator → Oblivious / Own Tempo / Regenerator; the old abilities can all be kept.
+- Magneton: Sturdy / Sturdy / Sturdy → Magnet Pull / Sturdy / Analytic; the old abilities can all be kept.
+- Seel: Thick Fat / Ice Scales / Ice Body → Thick Fat / Hydration / Ice Body; no longer available: Ice Scales.
+- Shellder: Skill Link / Skill Link / Overcoat → Shell Armor / Skill Link / Overcoat; the old abilities can all be kept.
+- Cloyster: Skill Link / Skill Link / Overcoat → Shell Armor / Skill Link / Overcoat; the old abilities can all be kept.
+- Gastly: Levitate / unused / unused → Levitate / unused / ShadowShield; the old abilities can all be kept.
+- Haunter: Levitate / unused / unused → Levitate / unused / ShadowShield; the old abilities can all be kept.
+- Gengar: Levitate / Levitate / unused → Levitate / unused / Cursed Body; the old abilities can all be kept.
+- Kingler: Sheer Force / Sheer Force / Sheer Force → Hyper Cutter / Shell Armor / Sheer Force; the old abilities can all be kept.
+- Exeggutor: Chlorophyll / Harvest / Harvest → Chlorophyll / unused / Harvest; the old abilities can all be kept.
+- Rhydon: Rock Head / Rock Head / Reckless → LightningRod / Rock Head / Reckless; the old abilities can all be kept.
+- Starmie: Analytic / Natural Cure / Analytic → Illuminate / Natural Cure / Analytic; the old abilities can all be kept.
+- Pinsir: Moxie / Mold Breaker / Moxie → Hyper Cutter / Mold Breaker / Moxie; the old abilities can all be kept.
+- Tauros: Intimidate / Sheer Force / Anger Point → Intimidate / Anger Point / Sheer Force; the old abilities can all be kept.
+- Magikarp: Swift Swim / Moxie / Rattled → Swift Swim / unused / Rattled; no longer available: Moxie.
+- Gyarados: Intimidate / Moxie / Moxie → Intimidate / unused / Moxie; the old abilities can all be kept.
+- Lapras: Water Absorb / Shell Armor / Hydration → Water Absorb / Shell Armor / Adaptability; no longer available: Hydration.
+- Ditto: Imposter / Imposter / Imposter → Limber / unused / Imposter; the old abilities can all be kept.
+- Snorlax: Gluttony / Thick Fat / Immunity → Immunity / Thick Fat / Gluttony; the old abilities can all be kept.
+- Articuno: No Guard / No Guard / No Guard → No Guard / Snow Warning / Ice Scales; the old abilities can all be kept.
+- Zapdos: Download / Download / Download → Download / Drizzle / Gale Wings; the old abilities can all be kept.
+- Moltres: Sheer Force / Sheer Force / Sheer Force → Sheer Force / Drought / Solar Power; the old abilities can all be kept.
+- Dratini: Shed Skin / unused / Marvel Scale → Shed Skin / Multiscale / Marvel Scale; the old abilities can all be kept.
+- Dragonair: Shed Skin / unused / Marvel Scale → Shed Skin / Multiscale / Marvel Scale; the old abilities can all be kept.
+- Dragonite: Multiscale / Multiscale / Multiscale → Inner Focus / Multiscale / Multiscale; the old abilities can all be kept.
+- Mewtwo: Magic Guard / Magic Guard / Magic Guard → Pressure / Unnerve / Magic Guard; the old abilities can all be kept.
+- Mew: Magic Guard / Magic Guard / unused → Synchronize / Magic Guard / Imposter; the old abilities can all be kept.
+- Meganium: Grassy Surge / Grassy Surge / Grassy Surge → Overgrow / unused / Grassy Surge; the old abilities can all be kept.
+- Typhlosion: Blaze / unused / Flash Fire → Blaze / Steam Engine / Drought; no longer available: Flash Fire.
+- Feraligatr: Sheer Force / Sheer Force / Sheer Force → Torrent / unused / Sheer Force; the old abilities can all be kept.
+- Furret: Scrappy / Keen Eye / Frisk → Run Away / Keen Eye / Fur Coat; no longer available: Scrappy, Frisk.
+- Ledian: Huge Power / Huge Power / Huge Power → Swarm / Iron Fist / Pure Power; no longer available: Huge Power.
+- Ariados: Swarm / Insomnia / Sniper → Swarm / Sniper / Adaptability; no longer available: Insomnia.
+- Crobat: Inner Focus / Infiltrator / Infiltrator → Inner Focus / unused / Infiltrator; the old abilities can all be kept.
+- Xatu: Magic Bounce / Magic Bounce / Magic Bounce → Synchronize / Early Bird / Magic Bounce; the old abilities can all be kept.
+- Mareep: Static / unused / Plus → Static / Fluffy / Plus; the old abilities can all be kept.
+- Flaaffy: Static / unused / Plus → Static / Fluffy / Plus; the old abilities can all be kept.
+- Ampharos: Static / Static / Static → Static / ElectrcSurge / Electromorphosis; the old abilities can all be kept.
+- Bellossom: Chlorophyll / unused / Healer → Chlorophyll / Triage / Healer; the old abilities can all be kept.
+- Politoed: Drizzle / Drizzle / Drizzle → Water Absorb / Damp / Drizzle; the old abilities can all be kept.
+- Hoppip: Chlorophyll / Infiltrator / Infiltrator → Chlorophyll / Leaf Guard / Infiltrator; the old abilities can all be kept.
+- Skiploom: Chlorophyll / Infiltrator / Infiltrator → Chlorophyll / Leaf Guard / Infiltrator; the old abilities can all be kept.
+- Jumpluff: Chlorophyll / Infiltrator / Infiltrator → Chlorophyll / Leaf Guard / Infiltrator; the old abilities can all be kept.
+- Aipom: Skill Link / Pickup / Skill Link → Run Away / Pickup / Skill Link; the old abilities can all be kept.
+- Sunflora: Flash Fire / Solar Power / Early Bird → Flash Fire / Solar Power / Adaptability; no longer available: Early Bird.
+- Wooper: Unaware / Water Absorb / Unaware → Damp / Water Absorb / Unaware; the old abilities can all be kept.
+- Quagsire: Unaware / Water Absorb / Unaware → Damp / Water Absorb / Unaware; the old abilities can all be kept.
+- Unown: Levitate / unused / unused → PsychicSurge / Magic Guard / Sturdy; no longer available: Levitate.
+- Girafarig: Inner Focus / Sap Sipper / Sap Sipper → Inner Focus / Early Bird / Sap Sipper; the old abilities can all be kept.
+- Dunsparce: Serene Grace / Run Away / Rattled → Serene Grace / Run Away / Multiscale; no longer available: Rattled.
+- Granbull: Intimidate / Intimidate / Rattled → Intimidate / Quick Feet / Rattled; the old abilities can all be kept.
+- Qwilfish: Intimidate / Intimidate / Intimidate → Poison Point / Swift Swim / Intimidate; the old abilities can all be kept.
+- Scizor: Technician / Technician / Light Metal → Swarm / Technician / Light Metal; the old abilities can all be kept.
+- Shuckle: Solid Rock / Solid Rock / Solid Rock → Sturdy / Gluttony / Contrary; no longer available: Solid Rock.
+- Heracross: Moxie / Guts / Moxie → Swarm / Guts / Moxie; the old abilities can all be kept.
+- Sneasel: Infiltrator / Infiltrator / Pickpocket → Inner Focus / Keen Eye / Pickpocket; no longer available: Infiltrator.
+- Ursaring: Guts / Guts / Unnerve → Guts / Quick Feet / Unnerve; the old abilities can all be kept.
+- Magcargo: Solid Rock / Solid Rock / Solid Rock → Magma Armor / Solid Rock / Weak Armor; the old abilities can all be kept.
+- Corsola: Hustle / Natural Cure / Regenerator → Solid Rock / Natural Cure / Regenerator; no longer available: Hustle.
+- Octillery: Suction Cups / Sniper / Moody → Suction Cups / Sniper / MegaLauncher; no longer available: Moody.
+- Skarmory: Sturdy / Sturdy / Weak Armor → Keen Eye / Sturdy / Weak Armor; the old abilities can all be kept.
+- Houndoom: Sheer Force / Sheer Force / Sheer Force → Early Bird / Sheer Force / Hustle; the old abilities can all be kept.
+- Kingdra: Adaptability / Adaptability / Adaptability → Sniper / Swift Swim / Adaptability; the old abilities can all be kept.
+- Phanpy: Pickup / unused / Sand Veil → Pickup / Rocky Payload / Sand Veil; the old abilities can all be kept.
+- Donphan: Sturdy / unused / Sand Veil → Sturdy / Rocky Payload / Sand Veil; the old abilities can all be kept.
+- Porygon[a3]: Download / Download / Analytic → Trace / Download / Analytic; the old abilities can all be kept.
+- Smoochum: Oblivious / Forewarn / Hydration → Oblivious / Magic Bounce / Hydration; no longer available: Forewarn.
+- Blissey: Natural Cure / Serene Grace / Healer → Natural Cure / Serene Grace / Normalize; no longer available: Healer.
+- Raikou: Sheer Force / Sheer Force / Sheer Force → Pressure / Inner Focus / Sheer Force; the old abilities can all be kept.
+- Entei: Rock Head / Rock Head / Rock Head → Pressure / Inner Focus / Rock Head; the old abilities can all be kept.
+- Suicune: Magic Guard / Magic Guard / Magic Guard → Pressure / Inner Focus / Magic Guard; the old abilities can all be kept.
+- Pupitar: Shed Skin / unused / unused → Shed Skin / Sand Stream / unused; the old abilities can all be kept.
+- Tyranitar: Sand Stream / unused / Unnerve → Sand Stream / Sand Stream / Unnerve; the old abilities can all be kept.
+- Lugia: Multiscale / Multiscale / Multiscale → Pressure / Water Bubble / Multiscale; the old abilities can all be kept.
+- Ho[ae]Oh: Regenerator / Regenerator / Regenerator → Pressure / Magic Guard / Regenerator; the old abilities can all be kept.
+- Celebi: Magic Guard / Magic Guard / unused → Natural Cure / Regenerator / Grassy Surge; no longer available: Magic Guard.
+- Treecko: Overgrow / Unburden / Unburden → Overgrow / unused / Unburden; the old abilities can all be kept.
+- Grovyle: Overgrow / Unburden / Unburden → Overgrow / unused / Unburden; the old abilities can all be kept.
+- Sceptile: Overgrow / Unburden / Unburden → Overgrow / Sharpness / Unburden; the old abilities can all be kept.
+- Torchic: Blaze / Speed Boost / Speed Boost → Blaze / unused / Speed Boost; the old abilities can all be kept.
+- Combusken: Blaze / Speed Boost / Speed Boost → Blaze / unused / Speed Boost; the old abilities can all be kept.
+- Blaziken: Speed Boost / Speed Boost / Speed Boost → Blaze / unused / Speed Boost; the old abilities can all be kept.
+- Shiftry: Chlorophyll / Early Bird / Pickpocket → Chlorophyll / Wind Rider / Pickpocket; no longer available: Early Bird.
+- Taillow: Guts / Scrappy / Scrappy → Guts / unused / Scrappy; the old abilities can all be kept.
+- Swellow: Guts / Scrappy / Scrappy → Guts / unused / Scrappy; the old abilities can all be kept.
+- Carvanha: Rough Skin / Speed Boost / Speed Boost → Rough Skin / unused / Speed Boost; the old abilities can all be kept.
+- Sharpedo: Speed Boost / Speed Boost / Speed Boost → Rough Skin / unused / Speed Boost; the old abilities can all be kept.
+- Torkoal: Drought / Drought / Shell Armor → White Smoke / Drought / Shell Armor; the old abilities can all be kept.
+- Flygon: Levitate / Levitate / Levitate → Levitate / Levitate / Tinted Lens; the old abilities can all be kept.
+- Zangoose: Immunity / Infiltrator / Toxic Boost → Immunity / unused / Toxic Boost; no longer available: Infiltrator.
+- Crawdaunt: Adaptability / Adaptability / Adaptability → Hyper Cutter / Shell Armor / Adaptability; the old abilities can all be kept.
+- Claydol: Levitate / unused / unused → Levitate / unused / PsychicSurge; the old abilities can all be kept.
+- Cradily: Suction Cups / unused / Storm Drain → Suction Cups / Purifying Salt / Storm Drain; the old abilities can all be kept.
+- Anorith: Battle Armor / Swift Swim / Swift Swim → Battle Armor / unused / Swift Swim; the old abilities can all be kept.
+- Armaldo: Battle Armor / Swift Swim / Swift Swim → Battle Armor / unused / Swift Swim; the old abilities can all be kept.
+- Castform: Adaptability / unused / unused → Forecast / unused / unused; no longer available: Adaptability.
+- Banette: Insomnia / Frisk / Cursed Body → Insomnia / Fluffy / Cursed Body; no longer available: Frisk.
+- Tropius: Contrary / Adaptability / Solar Power → Contrary / Solar Power / Adaptability; the old abilities can all be kept.
+- Luvdisc: Swift Swim / unused / Hydration → Swift Swim / Simple / Hydration; the old abilities can all be kept.
+- Regirock: Adaptability / Adaptability / Adaptability → Clear Body / Sturdy / Adaptability; the old abilities can all be kept.
+- Regice: Adaptability / Adaptability / Adaptability → Clear Body / Ice Body / Adaptability; the old abilities can all be kept.
+- Registeel: Adaptability / Adaptability / Adaptability → Clear Body / Light Metal / Adaptability; the old abilities can all be kept.
+- Jirachi: Serene Grace / Serene Grace / unused → Serene Grace / Levitate / Mold Breaker; the old abilities can all be kept.
+- Deoxys: Magic Guard / unused / unused → Magic Guard / unused / Pressure; the old abilities can all be kept.
+- Torterra: Overgrow / unused / Shell Armor → Overgrow / Reckless / Shell Armor; the old abilities can all be kept.
+- Piplup: Torrent / unused / Defiant → Torrent / unused / Competitive; no longer available: Defiant.
+- Prinplup: Torrent / unused / Defiant → Torrent / unused / Competitive; no longer available: Defiant.
+- Empoleon: Torrent / unused / Defiant → Torrent / DauntlssShld / Competitive; no longer available: Defiant.
+- Kricketot: Shed Skin / unused / Run Away → Shed Skin / Sharpness / Run Away; the old abilities can all be kept.
+- Kricketune: Swarm / unused / Technician → Swarm / Sharpness / Technician; the old abilities can all be kept.
+- Roserade: Natural Cure / Poison Point / Technician → Seed Sower / Poison Point / Technician; no longer available: Natural Cure.
+- Bastiodon: Steelworker / Steelworker / Steelworker → Steelworker / Stamina / Sturdy; the old abilities can all be kept.
+- Buizel: Swift Swim / unused / Water Veil → Swift Swim / Technician / Water Veil; the old abilities can all be kept.
+- Floatzel: Swift Swim / unused / Water Veil → Swift Swim / Technician / Water Veil; the old abilities can all be kept.
+- Ambipom: Technician / Skill Link / Skill Link → Technician / Pickup / Skill Link; the old abilities can all be kept.
+- Lopunny: Adaptability / Adaptability / Adaptability → Normalize / Technician / Adaptability; the old abilities can all be kept.
+- Lucario: Steadfast / Inner Focus / Justified → Steadfast / Inner Focus / Adaptability; no longer available: Justified.
+- Lumineon: Swift Swim / Storm Drain / Water Veil → Swift Swim / Storm Drain / Adaptability; no longer available: Water Veil.
+- Weavile: Infiltrator / Infiltrator / Pickpocket → Pressure / Inner Focus / Pickpocket; no longer available: Infiltrator.
+- Magnezone: Sturdy / Sturdy / Sturdy → Magnet Pull / Sturdy / Analytic; the old abilities can all be kept.
+- Rhyperior: Reckless / Solid Rock / Solid Rock → LightningRod / Solid Rock / Reckless; the old abilities can all be kept.
+- Tangrowth: Regenerator / Thick Fat / Regenerator → Chlorophyll / Thick Fat / Regenerator; the old abilities can all be kept.
+- Electivire: Motor Drive / unused / Vital Spirit → Motor Drive / Vital Spirit / Iron Fist; the old abilities can all be kept.
+- Magmortar: Flame Body / unused / Vital Spirit → Flame Body / Vital Spirit / MegaLauncher; the old abilities can all be kept.
+- Yanmega: Speed Boost / Speed Boost / Frisk → Speed Boost / Tinted Lens / Frisk; the old abilities can all be kept.
+- Glaceon: Snow Cloak / Snow Cloak / Ice Body → Snow Cloak / Snow Warning / Ice Body; the old abilities can all be kept.
+- Gliscor: Poison Heal / Poison Heal / Poison Heal → Hyper Cutter / Sand Veil / Poison Heal; the old abilities can all be kept.
+- Mamoswine: Thick Fat / Snow Cloak / Thick Fat → Oblivious / Snow Cloak / Thick Fat; the old abilities can all be kept.
+- Gallade: Adaptability / Adaptability / Justified → Steadfast / Sharpness / Justified; no longer available: Adaptability.
+- Probopass: Sturdy / Sturdy / Sturdy → Sturdy / Magnet Pull / Sand Force; the old abilities can all be kept.
+- Dusknoir: Pressure / Pressure / Frisk → Pressure / CompoundEyes / Frisk; the old abilities can all be kept.
+- Froslass: Snow Cloak / unused / Cursed Body → Snow Cloak / Infiltrator / Cursed Body; the old abilities can all be kept.
+- Uxie: Levitate / unused / unused → Levitate / PsychicSurge / Comatose; the old abilities can all be kept.
+- Mesprit: Levitate / unused / unused → Levitate / PsychicSurge / Prankster; the old abilities can all be kept.
+- Azelf: Levitate / unused / unused → Levitate / PsychicSurge / Neuroforce; the old abilities can all be kept.
+- Dialga: Pressure / unused / Telepathy → Prism Armor / Stamina / SteelySpirit; no longer available: Pressure, Telepathy.
+- Palkia: Pressure / unused / Telepathy → Prism Armor / Purifying Salt / Tough Claws; no longer available: Pressure, Telepathy.
+- Regigigas: Mold Breaker / unused / unused → Mold Breaker / Comatose / Slow Start; the old abilities can all be kept.
+- Giratina: Levitate / Levitate / Levitate → Levitate / Perish Body / ShadowShield; the old abilities can all be kept.
+- Cresselia: Levitate / unused / unused → Levitate / Magic Guard / Pixilate; the old abilities can all be kept.
+- Phione: Hydration / unused / unused → Hydration / Soul-Heart / Swift Swim; the old abilities can all be kept.
+- Manaphy: Hydration / unused / unused → Hydration / Soul-Heart / Swift Swim; the old abilities can all be kept.
+- Darkrai: Bad Dreams / Bad Dreams / unused → Bad Dreams / Dark Aura / Levitate; the old abilities can all be kept.
+- Shaymin: Natural Cure / unused / unused → Natural Cure / Sturdy / Thick Fat; the old abilities can all be kept.
+- Arceus: Multitype / unused / unused → Multitype / Protean / Mold Breaker; the old abilities can all be kept.
+- Victini: Victory Star / unused / unused → Victory Star / Magic Guard / Turboblaze; the old abilities can all be kept.
+- Musharna: PsychicSurge / PsychicSurge / PsychicSurge → Synchronize / Levitate / PsychicSurge; the old abilities can all be kept.
+- Unfezant: Big Pecks / Super Luck / Rivalry → Big Pecks / Super Luck / Tough Claws; no longer available: Rivalry.
+- Darmanitan: Sheer Force / Sheer Force / Sheer Force → Sheer Force / unused / Zen Mode; the old abilities can all be kept.
+- Swanna: Gale Wings / Gale Wings / Gale Wings → Keen Eye / Gale Wings / Gale Wings; the old abilities can all be kept.
+- Foongus: Effect Spore / unused / Regenerator → Effect Spore / Thick Fat / Regenerator; the old abilities can all be kept.
+- Amoonguss: Effect Spore / unused / Regenerator → Effect Spore / Thick Fat / Regenerator; the old abilities can all be kept.
+- Klinklang: No Guard / Clear Body / Clear Body → No Guard / Download / Clear Body; the old abilities can all be kept.
+- Chandelure: Flash Fire / Flame Body / Infiltrator → Flash Fire / Infiltrator / Shadow Tag; no longer available: Flame Body.
+- Hydreigon: Levitate / unused / unused → Levitate / Strong Jaw / MegaLauncher; the old abilities can all be kept.
+- Volcarona: Magic Guard / Magic Guard / Magic Guard → Flame Body / Swarm / Magic Guard; the old abilities can all be kept.
+- Cobalion: Filter / Filter / unused → Justified / Clear Body / Steelworker; no longer available: Filter.
+- Terrakion: Filter / Filter / unused → Justified / Rough Skin / Mold Breaker; no longer available: Filter.
+- Virizion: Filter / Filter / unused → Justified / Infiltrator / Scrappy; no longer available: Filter.
+- Reshiram: Turboblaze / unused / unused → Turboblaze / Gale Wings / Illuminate; the old abilities can all be kept.
+- Zekrom: Teravolt / unused / unused → Teravolt / Transistor / Tough Claws; the old abilities can all be kept.
+- Landorus: Sheer Force / Sheer Force / Sheer Force → Sand Force / unused / Sheer Force; the old abilities can all be kept.
+- Kyurem: Pressure / unused / unused → Pressure / Snow Warning / Ice Scales; the old abilities can all be kept.
+- Keldeo: Justified / unused / unused → Justified / Mold Breaker / Sheer Force; the old abilities can all be kept.
+- Meloetta: Serene Grace / unused / unused → Serene Grace / QueenlyMjsty / Punk Rock; the old abilities can all be kept.
+- Genesect: Download / unused / unused → Download / unused / Battle Armor; the old abilities can all be kept.
+- Delphox: Blaze / unused / Magician → Blaze / Magic Guard / Magician; the old abilities can all be kept.
+- Greninja: Torrent / Protean / Protean → Torrent / unused / Protean; the old abilities can all be kept.
+- Talonflame: Flame Body / unused / Gale Wings → Flame Body / Tough Claws / Gale Wings; the old abilities can all be kept.
+- Pyroar: Rivalry / Unnerve / Moxie → Intimidate / Hustle / Moxie; no longer available: Rivalry, Unnerve.
+- Floette: Flower Veil / unused / Symbiosis → Flower Veil / Magic Guard / Symbiosis; the old abilities can all be kept.
+- Florges: Flower Veil / Misty Surge / Symbiosis → Misty Surge / Grassy Surge / Symbiosis; no longer available: Flower Veil.
+- Aurorus: Refrigerate / Snow Warning / Snow Warning → Refrigerate / unused / Snow Warning; the old abilities can all be kept.
+- Sylveon: Pixilate / Pixilate / Pixilate → Cute Charm / Cute Charm / Pixilate; the old abilities can all be kept.
+- Goodra: Grassy Surge / Grassy Surge / Grassy Surge → Poison Heal / Hydration / Gooey; no longer available: Grassy Surge.
+- Diancie: Clear Body / unused / unused → Clear Body / Levitate / Misty Surge; the old abilities can all be kept.
+- Hoopa: Magician / unused / unused → Magician / Prankster / Infiltrator; the old abilities can all be kept.
+- Toucannon: Skill Link / Skill Link / Skill Link → Keen Eye / Skill Link / Sheer Force; the old abilities can all be kept.
+- Toxapex: Regenerator / Regenerator / Regenerator → Merciless / Limber / Regenerator; the old abilities can all be kept.
+- Wimpod: Wimp Out / unused / unused → Wimp Out / Battle Armor / Weak Armor; the old abilities can all be kept.
+- Golisopod: EmergncyExit / unused / unused → EmergncyExit / Battle Armor / Weak Armor; the old abilities can all be kept.
+- Solgaleo: FullMetalBdy / unused / unused → FullMetalBdy / Flash Fire / Solar Power; the old abilities can all be kept.
+- Lunala: ShadowShield / unused / unused → ShadowShield / Levitate / Hustle; the old abilities can all be kept.
+- Nihilego: Beast Boost / unused / unused → Beast Boost / Pure Power / Levitate; the old abilities can all be kept.
+- Buzzwole: Beast Boost / unused / unused → Beast Boost / Stamina / unused; the old abilities can all be kept.
+- Pheromosa: Beast Boost / unused / unused → Beast Boost / QueenlyMjsty / unused; the old abilities can all be kept.
+- Xurkitree: Beast Boost / unused / unused → Beast Boost / Infiltrator / unused; the old abilities can all be kept.
+- Celesteela: Beast Boost / unused / unused → Beast Boost / Battle Armor / unused; the old abilities can all be kept.
+- Kartana: Beast Boost / unused / unused → Beast Boost / Hyper Cutter / unused; the old abilities can all be kept.
+- Guzzlord: Beast Boost / unused / unused → Beast Boost / Filter / unused; the old abilities can all be kept.
+- Magearna: Soul-Heart / unused / unused → Soul-Heart / Clear Body / SteelySpirit; the old abilities can all be kept.
+- Poipole: Beast Boost / unused / unused → Beast Boost / Hustle / unused; the old abilities can all be kept.
+- Naganadel: Beast Boost / unused / unused → Beast Boost / Levitate / unused; the old abilities can all be kept.
+- Stakataka: Beast Boost / unused / unused → Beast Boost / Solid Rock / unused; the old abilities can all be kept.
+- Blacephaln: Beast Boost / unused / unused → Beast Boost / Prankster / unused; the old abilities can all be kept.
+- Zeraora: Volt Absorb / unused / unused → Volt Absorb / Tough Claws / Speed Boost; the old abilities can all be kept.
+- Meltan: Magnet Pull / unused / unused → Magnet Pull / Sturdy / unused; the old abilities can all be kept.
+- Melmetal: Iron Fist / unused / unused → Iron Fist / Sturdy / Clear Body; the old abilities can all be kept.
+- Grookey: Grassy Surge / Grassy Surge / Grassy Surge → Overgrow / unused / Grassy Surge; the old abilities can all be kept.
+- Thwackey: Grassy Surge / Grassy Surge / Grassy Surge → Overgrow / unused / Grassy Surge; the old abilities can all be kept.
+- Rillaboom: Grassy Surge / Grassy Surge / Grassy Surge → Overgrow / unused / Grassy Surge; the old abilities can all be kept.
+- Cursola: Weak Armor / unused / Perish Body → Weak Armor / ShadowShield / Perish Body; the old abilities can all be kept.
+- Cufant: Sheer Force / Sheer Force / Sheer Force → Sheer Force / unused / Heavy Metal; the old abilities can all be kept.
+- Copperajah: Sheer Force / Sheer Force / Sheer Force → Sheer Force / unused / Heavy Metal; the old abilities can all be kept.
+- Duraludon: Filter / Filter / Filter → Stamina / Heavy Metal / Stalwart; no longer available: Filter.
+- Eternatus: Pressure / unused / unused → Pressure / Levitate / Corrosion; the old abilities can all be kept.
+- Zarude: Leaf Guard / unused / unused → Leaf Guard / GorillaTacti / Tough Claws; the old abilities can all be kept.
+- Regieleki: Transistor / Transistor / unused → Transistor / Clear Body / Illuminate; the old abilities can all be kept.
+- Regidrago: Dragon's Maw / unused / unused → Dragon's Maw / Clear Body / Rock Head; the old abilities can all be kept.
+- Glastrier: ChillngNeigh / unused / unused → ChillngNeigh / Stamina / Filter; the old abilities can all be kept.
+- Spectrier: Grim Neigh / unused / unused → Grim Neigh / Stamina / ShadowShield; the old abilities can all be kept.
+- BlastoiseZ: MegaLauncher / MegaLauncher / unused → MegaLauncher / Stamina / Rain Dish; the old abilities can all be kept.
+- Trxatu: Magic Bounce / Magic Bounce / Magic Bounce → Magic Bounce / Synchronize / Soul-Heart; the old abilities can all be kept.
+- ElectrodeY: Levitate / Levitate / Levitate → Static / Levitate / Transistor; the old abilities can all be kept.
+- Tauros[ae]X: Rock Head / Rock Head / Rock Head → Reckless / Solid Rock / Rock Head; the old abilities can all be kept.
+- Porygon[a4]: Adaptability / Adaptability / Adaptability → Adaptability / Levitate / Analytic; the old abilities can all be kept.
+- NidoqueenY: Fluffy / Fluffy / Fluffy → Poison Point / Fluffy / Sheer Force; the old abilities can all be kept.
+- NidokingX: Adaptability / Adaptability / Adaptability → Poison Point / Sharpness / Sheer Force; saved Adaptability becomes Sharpness.
+- Nidogod: Sheer Force / Sheer Force / Sheer Force → Sheer Force / Z Armor / Stamina; the old abilities can all be kept.
+- Cradily[ae]P: Solid Rock / Solid Rock / Solid Rock → Solid Rock / Purifying Salt / Storm Drain; the old abilities can all be kept.
+- Rampardos: Sheer Force / unused / Sheer Force → Mold Breaker / unused / Sheer Force; the old abilities can all be kept.
+- Bastiodon: Solid Rock / unused / Solid Rock → Steelworker / Stamina / Sturdy; no longer available: Solid Rock.
+- Tyrantrum: Rock Head / Rock Head / Rock Head → Strong Jaw / unused / Rock Head; the old abilities can all be kept.
+- Zapdos[ae]Z: Levitate / Levitate / unused → Levitate / Transistor / Z Armor; the old abilities can all be kept.
+- Registeel: Clear Body / unused / Light Metal → Clear Body / Light Metal / Adaptability; the old abilities can all be kept.
+- Skarmory[2d]: Volt Absorb / Volt Absorb / Volt Absorb → LightningRod / LightningRod / LightningRod; no longer available: Volt Absorb.
+- Dun: PsychicSurge / PsychicSurge / PsychicSurge → PsychicSurge / Multiscale / Serene Grace; the old abilities can all be kept.
+- Empoleon[2d]: Sheer Force / unused / Sheer Force → Sheer Force / Sheer Force / Sheer Force; the old abilities can all be kept.
+- Mesprit[ae][2d]: Magic Guard / unused / unused → Magic Guard / Magic Guard / Magic Guard; the old abilities can all be kept.
+- Weavile[ae][2d]: Tough Claws / unused / Tough Claws → Tough Claws / Tough Claws / Tough Claws; the old abilities can all be kept.
+- Volcarona[2d]: Magic Guard / Magic Guard / Magic Guard → Flame Body / Magic Guard / Magic Guard; the old abilities can all be kept.
+- Hydreigon: Dark Aura / unused / unused → Levitate / Strong Jaw / MegaLauncher; no longer available: Dark Aura.
+- Maroghost: Iron Fist / Iron Fist / Iron Fist → Iron Fist / Unseen Fist / Shadow Tag; the old abilities can all be kept.
+- Ghost: Levitate / Levitate / unused → Levitate / Intimidate / Soul-Heart; the old abilities can all be kept.
+- Articuno[ae]P: Snow Warning / Snow Warning / Snow Warning → Snow Warning / Levitate / Fur Coat; the old abilities can all be kept.
+- Zapdos[ae]P: ElectrcSurge / ElectrcSurge / ElectrcSurge → ElectrcSurge / Levitate / Drizzle; the old abilities can all be kept.
+- Moltres[ae]P: Drought / Drought / Drought → Drought / Multiscale / Levitate; the old abilities can all be kept.
+- Kurusu: No Guard / No Guard / No Guard → No Guard / Strong Jaw / Dragon's Maw; the old abilities can all be kept.
+- Akua: No Guard / No Guard / No Guard → No Guard / Strong Jaw / Dragon's Maw; the old abilities can all be kept.
+- Akueria: No Guard / No Guard / No Guard → No Guard / Strong Jaw / Dragon's Maw; the old abilities can all be kept.
+- Boohoo: Magic Guard / Magic Guard / Magic Guard → Magic Guard / Tinted Lens / CompoundEyes; the old abilities can all be kept.
+- Ikary: Steelworker / Steelworker / Steelworker → Steelworker / Rough Skin / Strong Jaw; the old abilities can all be kept.
+- Purakkusu: Intimidate / Intimidate / Intimidate → Intimidate / Mold Breaker / Perish Body; the old abilities can all be kept.
+- Taaban: Skill Link / Skill Link / Skill Link → Cursed Body / Skill Link / Regenerator; the old abilities can all be kept.
+- Bomushikaa: Water Absorb / Water Absorb / Water Absorb → Water Absorb / Purifying Salt / Adaptability; the old abilities can all be kept.
+- Madaamu: Intimidate / Super Luck / Intimidate → Intimidate / Super Luck / Sharpness; the old abilities can all be kept.
+- Arceus[ae]P: Protean / Protean / unused → Protean / Protean / Protean; the old abilities can all be kept.
+- Venusaur: Thick Fat / Thick Fat / unused → Thick Fat / Thick Fat / Thick Fat; the old abilities can all be kept.
+- Charizard: Tough Claws / Tough Claws / unused → Tough Claws / Tough Claws / Tough Claws; the old abilities can all be kept.
+- Charizard: Drought / Drought / unused → Drought / Drought / Drought; the old abilities can all be kept.
+- Beedrill: Adaptability / Adaptability / unused → Adaptability / Adaptability / Adaptability; the old abilities can all be kept.
+- Pidgeot: No Guard / No Guard / unused → No Guard / No Guard / No Guard; the old abilities can all be kept.
+- Alakazam: Trace / Trace / unused → Trace / Trace / Trace; the old abilities can all be kept.
+- Slowbro: Shell Armor / Shell Armor / unused → Shell Armor / Shell Armor / Shell Armor; the old abilities can all be kept.
+- Gengar: Shadow Tag / Shadow Tag / unused → Shadow Tag / Shadow Tag / Shadow Tag; the old abilities can all be kept.
+- Pinsir: Aerilate / Aerilate / unused → Aerilate / Aerilate / Aerilate; the old abilities can all be kept.
+- Gyarados: Mold Breaker / Mold Breaker / unused → Mold Breaker / Mold Breaker / Mold Breaker; the old abilities can all be kept.
+- Aerodactyl: Tough Claws / Tough Claws / unused → Tough Claws / Tough Claws / Tough Claws; the old abilities can all be kept.
+- Mewtwo: Sheer Force / Sheer Force / unused → Iron Fist / Iron Fist / Iron Fist; no longer available: Sheer Force.
+- Mewtwo: PsychicSurge / PsychicSurge / unused → PsychicSurge / PsychicSurge / PsychicSurge; the old abilities can all be kept.
+- Ampharos: Sheer Force / Sheer Force / unused → Fluffy / Fluffy / Fluffy; no longer available: Sheer Force.
+- Steelix: Sand Stream / Sand Stream / unused → Steelworker / Steelworker / Steelworker; no longer available: Sand Stream.
+- Scizor: Technician / Technician / unused → Technician / Technician / Technician; the old abilities can all be kept.
+- Heracross: Skill Link / Skill Link / unused → Skill Link / Skill Link / Skill Link; the old abilities can all be kept.
+- Houndoom: Sheer Force / Sheer Force / unused → Sheer Force / Sheer Force / Sheer Force; the old abilities can all be kept.
+- Tyranitar: Solid Rock / Solid Rock / unused → Solid Rock / Solid Rock / Solid Rock; the old abilities can all be kept.
+- Sceptile: Infiltrator / Infiltrator / unused → Sharpness / Sharpness / Sharpness; no longer available: Infiltrator.
+- Blaziken: Speed Boost / Speed Boost / unused → Speed Boost / Speed Boost / Speed Boost; the old abilities can all be kept.
+- Swampert: Swift Swim / Swift Swim / unused → Swift Swim / Swift Swim / Swift Swim; the old abilities can all be kept.
+- Gardevoir: Pixilate / Pixilate / unused → Pixilate / Pixilate / Pixilate; the old abilities can all be kept.
+- Sableye: Magic Bounce / Magic Bounce / unused → Magic Bounce / Magic Bounce / Magic Bounce; the old abilities can all be kept.
+- Mawile: Huge Power / Huge Power / unused → Huge Power / Huge Power / Huge Power; the old abilities can all be kept.
+- Aggron: Filter / Filter / unused → Filter / Filter / Filter; the old abilities can all be kept.
+- Medicham: Pure Power / Pure Power / unused → Pure Power / Pure Power / Pure Power; the old abilities can all be kept.
+- Manectric: Intimidate / Intimidate / unused → Intimidate / Intimidate / Intimidate; the old abilities can all be kept.
+- Camerupt: Sheer Force / Sheer Force / unused → Sheer Force / Sheer Force / Sheer Force; the old abilities can all be kept.
+- Altaria: Pixilate / Pixilate / unused → Pixilate / Pixilate / Pixilate; the old abilities can all be kept.
+- Banette: Prankster / Prankster / unused → Prankster / Prankster / Prankster; the old abilities can all be kept.
+- Absol: Magic Bounce / Magic Bounce / unused → Magic Bounce / Magic Bounce / Magic Bounce; the old abilities can all be kept.
+- Glalie: Refrigerate / Refrigerate / unused → Refrigerate / Refrigerate / Refrigerate; the old abilities can all be kept.
+- Salamence: Aerilate / Aerilate / unused → Aerilate / Aerilate / Aerilate; the old abilities can all be kept.
+- Metagross: Tough Claws / Tough Claws / unused → Tough Claws / Tough Claws / Tough Claws; the old abilities can all be kept.
+- Latias: Levitate / Levitate / unused → Levitate / Levitate / Levitate; the old abilities can all be kept.
+- Latios: Levitate / Levitate / unused → Levitate / Levitate / Levitate; the old abilities can all be kept.
+- Lopunny: Scrappy / Scrappy / unused → Scrappy / Scrappy / Scrappy; the old abilities can all be kept.
+- Garchomp: Tough Claws / Tough Claws / unused → Sharpness / Sharpness / Sharpness; no longer available: Tough Claws.
+- Lucario: Adaptability / Adaptability / unused → Adaptability / Adaptability / Adaptability; the old abilities can all be kept.
+- Abomasnow: Snow Warning / Snow Warning / unused → Snow Warning / Snow Warning / Snow Warning; the old abilities can all be kept.
+- Gallade: Adaptability / Adaptability / unused → Sharpness / Sharpness / Sharpness; no longer available: Adaptability.
+- Diancie: Magic Bounce / Magic Bounce / unused → Magic Bounce / Magic Bounce / Magic Bounce; the old abilities can all be kept.
+- Dusknoir: Magic Bounce / Magic Bounce / Magic Bounce → Iron Fist / Iron Fist / Iron Fist; no longer available: Magic Bounce.
+- Butterfree: Adaptability / unused / Adaptability → Adaptability / Adaptability / Adaptability; the old abilities can all be kept.
+- Cofagrigus: Mummy / unused / unused → Mummy / Mummy / Mummy; the old abilities can all be kept.
+- Archaludon: Stamina / Stamina / Stamina → Stamina / Sturdy / Stalwart; the old abilities can all be kept.
+- Rayquaza: Delta Stream / Delta Stream / unused → Delta Stream / Delta Stream / Delta Stream; the old abilities can all be kept.
+- Ho[ae]oh[ae]P: Magic Guard / Magic Guard / Magic Guard → Good as Gold / Good as Gold / Good as Gold; no longer available: Magic Guard.
+- Lugia[ae]P: Multiscale / Multiscale / Multiscale → Ice Scales / Ice Scales / Ice Scales; no longer available: Multiscale.
+- Celebi[ae]P: Natural Cure / unused / unused → Natural Cure / Natural Cure / Natural Cure; the old abilities can all be kept.
+- Jirachi[ae][2d]: Levitate / Levitate / unused → Levitate / Serene Grace / Mold Breaker; the old abilities can all be kept.
+- Victini[ae]P: Victory Star / unused / unused → Victory Star / Victory Star / Victory Star; the old abilities can all be kept.
+- Regigigas: Mold Breaker / unused / unused → Mold Breaker / Comatose / Slow Start; the old abilities can all be kept.
+- Kyurem[ae]P: No Guard / No Guard / unused → No Guard / No Guard / No Guard; the old abilities can all be kept.
+- Ninetales: Snow Warning / Snow Warning / Snow Warning → Snow Cloak / unused / Snow Warning; the old abilities can all be kept.
+- Exeggutor: Frisk / Harvest / Harvest → Frisk / Grassy Surge / Harvest; the old abilities can all be kept.
+- Articuno: Competitive / Competitive / unused → Competitive / Competitive / Competitive; the old abilities can all be kept.
+- Zapdos: Defiant / Defiant / unused → Defiant / Defiant / Defiant; the old abilities can all be kept.
+- Moltres: Berserk / Berserk / unused → Berserk / Berserk / Berserk; the old abilities can all be kept.
+- Deoxys: Magic Guard / Magic Guard / unused → Magic Guard / unused / Pressure; the old abilities can all be kept.
+- Tornadus: Regenerator / unused / unused → Regenerator / unused / Regenerator; the old abilities can all be kept.
+- Thundurus: Volt Absorb / unused / unused → Volt Absorb / unused / Volt Absorb; the old abilities can all be kept.
+- Kyurem: Turboblaze / unused / unused → Turboblaze / Snow Warning / Illuminate; the old abilities can all be kept.
+- Kyurem: Teravolt / unused / unused → Teravolt / Snow Warning / Tough Claws; the old abilities can all be kept.
+- Keldeo: Justified / unused / unused → Justified / Mold Breaker / Sheer Force; the old abilities can all be kept.
+- Floette: Magic Guard / Magic Guard / Magic Guard → Flower Veil / Magic Guard / Symbiosis; the old abilities can all be kept.
+- Hoopa: Magician / unused / unused → Magician / Intimidate / Infiltrator; the old abilities can all be kept.
+- Magearna: Soul-Heart / unused / unused → Soul-Heart / Clear Body / SteelySpirit; the old abilities can all be kept.
+- Zarude: Leaf Guard / unused / unused → Leaf Guard / GorillaTacti / Tough Claws; the old abilities can all be kept.
+- Crobat[ae][2d]: CompoundEyes / unused / CompoundEyes → CompoundEyes / Infiltrator / Tinted Lens; the old abilities can all be kept.
+- Ghost[ae]P: Dark Aura / Dark Aura / unused → Dark Aura / Dark Aura / Dark Aura; the old abilities can all be kept.
+- Kleavor: Sheer Force / Sheer Force / Sheer Force → Swarm / Sheer Force / Sharpness; the old abilities can all be kept.
+- Braviary: Sheer Force / Sheer Force / Sheer Force → Keen Eye / Sheer Force / Tinted Lens; the old abilities can all be kept.
+- Enamorus: Contrary / Contrary / unused → Cute Charm / unused / Contrary; the old abilities can all be kept.
+- Dialga: Pressure / unused / Telepathy → Prism Armor / Stamina / SteelySpirit; no longer available: Pressure, Telepathy.
+- Palkia: Pressure / unused / Telepathy → Prism Armor / Purifying Salt / Tough Claws; no longer available: Pressure, Telepathy.
+- Annihilape: Defiant / Anger Point / Anger Point → Vital Spirit / Inner Focus / Defiant; no longer available: Anger Point.
+- Farigiraf: Sap Sipper / Early Bird / Sap Sipper → Cud Chew / Armor Tail / Sap Sipper; no longer available: Early Bird.
+- Toedscool: Clear Body / Liquid Ooze / Rain Dish → Mycelium Might / unused / unused; no longer available: Clear Body, Rain Dish, Liquid Ooze.
+- Toedscruel: Clear Body / Liquid Ooze / Rain Dish → Mycelium Might / unused / unused; no longer available: Clear Body, Rain Dish, Liquid Ooze.
+- Kingambit: Defiant / Inner Focus / Pressure → Defiant / Supreme Overlord / Pressure; no longer available: Inner Focus.
+- Frigibax: Mold Breaker / Mold Breaker / Mold Breaker → Thermal Exchange / unused / Ice Body; no longer available: Mold Breaker.
+- Arctibax: Mold Breaker / Mold Breaker / Mold Breaker → Thermal Exchange / unused / Ice Body; no longer available: Mold Breaker.
+- Baxcalibur: Mold Breaker / Mold Breaker / Mold Breaker → Thermal Exchange / unused / Ice Body; no longer available: Mold Breaker.
+- WoChien: Defiant / Inner Focus / Pressure → Tablets of Ruin / unused / unused; no longer available: Inner Focus, Pressure, Defiant.
+- ChienPao: Defiant / Inner Focus / Pressure → Sword of Ruin / unused / unused; no longer available: Inner Focus, Pressure, Defiant.
+- TingLu: Defiant / Inner Focus / Pressure → Vessel of Ruin / unused / unused; no longer available: Inner Focus, Pressure, Defiant.
+- ChiYu: Defiant / Inner Focus / Pressure → Beads of Ruin / unused / unused; no longer available: Inner Focus, Pressure, Defiant.
+- Koraidon: Defiant / Inner Focus / Pressure → Orichalcum Pulse / unused / unused; no longer available: Inner Focus, Pressure, Defiant.
+- Miraidon: Defiant / Inner Focus / Pressure → Hadron Engine / unused / unused; no longer available: Inner Focus, Pressure, Defiant.
+- Okidogi: Defiant / Inner Focus / Pressure → Toxic Chain / unused / Guard Dog; no longer available: Inner Focus, Pressure, Defiant.
+- Munkidori: Defiant / Inner Focus / Pressure → Toxic Chain / unused / Frisk; no longer available: Inner Focus, Pressure, Defiant.
+- Fezandipit: Defiant / Inner Focus / Pressure → Toxic Chain / unused / Technician; no longer available: Inner Focus, Pressure, Defiant.
+- Finizen: Water Veil / Water Veil / Water Veil → Water Veil / unused / unused; the old abilities can all be kept.
+- Blessparce: Serene Grace / Run Away / Rattled → Serene Grace / PsychicSurge / Multiscale; no longer available: Run Away, Rattled.
+- Gorochu: Transistor / Transistor / Transistor → Transistor / Guts / Speed Boost; the old abilities can all be kept.
+- Wartillery: MegaLauncher / MegaLauncher / MegaLauncher → Sniper / MegaLauncher / Filter; the old abilities can all be kept.
+- Guardia: Scrappy / Scrappy / Scrappy → Rock Head / Scrappy / ParentalBond; the old abilities can all be kept.
+- Armaldo[ae]P: Weak Armor / Weak Armor / Weak Armor → Weak Armor / Anger Shell / Swift Swim; the old abilities can all be kept.
+- Gyarados[ae]Z: Intimidate / Intimidate / Intimidate → Intimidate / Moxie / Mold Breaker; the old abilities can all be kept.
+- Porygon[a4][ad][a2]: Fluffy / Fluffy / Fluffy → Fluffy / Download / Trace; the old abilities can all be kept.

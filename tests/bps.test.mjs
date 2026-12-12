@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {webcrypto} from 'node:crypto';
+import {RELEASE,sha256,crc32,verifyAndPatch,applyBps} from '../site/localisation/patcher.mjs';
+globalThis.crypto??=webcrypto;
+const patch=new Uint8Array(readFileSync(new URL('../site/downloads/TRE_3.06_Convention_Fixes_v2.1.bps',import.meta.url)));
+assert.equal(await sha256(patch),RELEASE.patch);
+const v=new DataView(patch.buffer);assert.equal(v.getUint32(patch.length-12,true),RELEASE.sourceCrc);assert.equal(v.getUint32(patch.length-8,true),RELEASE.targetCrc);assert.equal(v.getUint32(patch.length-4,true),crc32(patch.subarray(0,-4)));
+await assert.rejects(()=>verifyAndPatch(new Uint8Array(RELEASE.size),patch),/not the required/);
+assert.throws(()=>applyBps(new Uint8Array(32),patch),/CRC/);
+const bad=patch.slice();bad[10]^=1;assert.throws(()=>applyBps(new Uint8Array(32),bad),/checksum/);
+console.log('PASS: published BPS hash and checksums, invalid ROM and patch rejection');

@@ -1,0 +1,26 @@
+{
+  "version": "2026-11-29-v3-restored",
+  "confident_map_coordinate_pairs": 989,
+  "roms_included": false,
+  "personal_save_included": false,
+  "reference_coverage": [
+    {
+      "maps": 1329,
+      "retained_bytes_upper_bound": 342769,
+      "metadata_sha256": "930936c3dd5ad74d57088a888f63fcd1eed69961c0981567f44827082fc45802"
+    },
+    {
+      "maps": 1395,
+      "retained_bytes_upper_bound": 784496,
+      "metadata_sha256": "8df01321ef96f7870e4fd7fc5ed83f26d12ba1de6e714d07d0b7a09e43e0390d"
+    }
+  ],
+  "source_rom_sha256": "aa46d60a03cc0ac60ffa42ee8d00797cbd6742ae0f8e5d4210f94793da05c79f",
+  "target_rom_sha256": "34f3e114e6210a17ccbc59accc4c0702e2a0a2222d52d02d3c0d86f274c5faf0",
+  "engine_sha256": "d239014eb708a08bce427c081df782a23b71dbcff89f4cf386c18634c9e895c8",
+  "source_versions": [
+    "1.0",
+    "1.5"
+  ],
+  "source_v1_0_rom_sha256": "560c746d5b9b123dae25879979a120a1985cbb032e329b336ddfac4e83b6a6b1"
+}

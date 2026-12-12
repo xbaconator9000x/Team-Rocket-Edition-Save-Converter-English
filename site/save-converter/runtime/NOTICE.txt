@@ -1,0 +1,8 @@
+Unmodified Pyodide runtime 314.0.7
+Distribution: https://cdn.jsdelivr.net/pyodide/v314.0.7/full/
+Corresponding source: https://github.com/pyodide/pyodide/tree/314.0.7
+Pyodide license: Mozilla Public License 2.0 (LICENSE in this directory).
+CPython license: CPYTHON_LICENSE in this directory.
+Third-party components retain their upstream licenses. Refer to the corresponding
+Pyodide source distribution and package metadata for component-specific notices.
+No runtime source modifications were made for this application.

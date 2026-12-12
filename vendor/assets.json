@@ -1,0 +1,80 @@
+{
+  "archive_sha256": "82b7c0c226e0a6c5facff2aec5d6fe9eaf2fec4f9802e39b066fa4cd7ca166cb",
+  "archive_files": [
+    "save-converter/runtime/pyodide.asm.mjs",
+    "save-converter/runtime/pyodide.asm.wasm",
+    "save-converter/runtime/python_stdlib.zip",
+    "downloads/TRE_Save_Converter_v3.html"
+  ],
+  "parts": [
+    {
+      "name": "asset-bundle.zip.part00",
+      "sha256": "5aa9b9ff545f9f4f46edad40e208c8c4f1ad2a0a2858b8657b1295dff05ca298",
+      "bytes": 1500000
+    },
+    {
+      "name": "asset-bundle.zip.part01",
+      "sha256": "8857825d5891607272d2c9be817f7cfb20233b71ea81f09496f2500f28d70c6a",
+      "bytes": 1500000
+    },
+    {
+      "name": "asset-bundle.zip.part02",
+      "sha256": "65dbf941461925c370a0b7cd3dcf103ff68850fe9e93dd75db757d218e8f9c2b",
+      "bytes": 1500000
+    },
+    {
+      "name": "asset-bundle.zip.part03",
+      "sha256": "bbbb19c92392a3b4977ab560ec033255450107d3e489b93324e4a0d9a213899f",
+      "bytes": 1500000
+    },
+    {
+      "name": "asset-bundle.zip.part04",
+      "sha256": "7958951ed668b8dcf8064cea4304aba84f5d7e415d67c082f613a41f00c3e024",
+      "bytes": 1500000
+    },
+    {
+      "name": "asset-bundle.zip.part05",
+      "sha256": "47a330f67e1ae882770687d1ed064dd311316c4944474bc53b789027522d0858",
+      "bytes": 1500000
+    },
+    {
+      "name": "asset-bundle.zip.part06",
+      "sha256": "336c66c69015efa67c05edbbff5c8e37f336721bf6749a30ae4f25769b9c5f7f",
+      "bytes": 1500000
+    },
+    {
+      "name": "asset-bundle.zip.part07",
+      "sha256": "1290bb09cbc482b0377e8a5abddac73362909c92949ab39b204597590645ec47",
+      "bytes": 1500000
+    },
+    {
+      "name": "asset-bundle.zip.part08",
+      "sha256": "cd834359f9fc1927f2da1141622fd2aeaef98c5ddf4b34f9c8a4300dcb6f2951",
+      "bytes": 1170375
+    }
+  ],
+  "published_files": {
+    "styles.css": "33ce16c9f787760ad8269878647f22a0f95e216d8e6cdb698e1f3a1b5f9c5060",
+    "index.html": "b16a9d75a16c4a437229d35a8d74e5909fdf7ca4e530a292324a91eb44b2f0ad",
+    "save-converter/worker.mjs": "fb42e229f14429cc6be5f761bb7b36043aa428b0d977349aee0da77a42707aa8",
+    "save-converter/engine.zip": "d239014eb708a08bce427c081df782a23b71dbcff89f4cf386c18634c9e895c8",
+    "save-converter/engine.mjs": "aaf4b99d78bf287b045478941ef666137f5c5f317c288c11a89913243ff33396",
+    "save-converter/report.mjs": "1792af4973ca79645b46bb57ff3a789ee6357c07075fa301c590dd8c65aebad3",
+    "save-converter/index.html": "c4389e5a522fe36db6bf3498ff952d6a3cd48f6527b54fe56e61dbbeeeb14a6d",
+    "save-converter/manifest.json": "e47e90be0f165e72b47136397e1b5c84d6126b3887cbd012e24ff5aebea236b1",
+    "save-converter/style.css": "3c8d1c688fc47c09fde208dc89a33a289c04991da7c39633310794a02ac8ff9c",
+    "save-converter/app.mjs": "c6eca83f99db217a76f856932567227951fe1741ef8ed3f3fc35cfbee9b65e4b",
+    "downloads/TRE_Save_Converter_v3_Patch_Notes.txt": "5dc85cbb7e2490f2ea3440ba7d4dfb93b6400f1454eb5786d98410b400cd21f8",
+    "downloads/TRE_Save_Converter_v3.html": "067471227409dec010e7212c0e676272baf99ab738bc82b4b44c1d90f3035adc",
+    "downloads/TRE_3.06_Convention_Fixes_v2.1.bps": "89538f40f432e2c701d6b95ef344e556952a4c337662febd13d7c904b49fea58",
+    "localisation/patcher.mjs": "b0f39c017200b786a3e03ba4402e3661c44a47a49b0e3309d899029e10bce65a",
+    "save-converter/runtime/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+    "save-converter/runtime/NOTICE.txt": "c3371cb11e20314afe634c33548d390b4913fe57a84c84e892028f89151370a6",
+    "save-converter/runtime/pyodide-lock.json": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+    "save-converter/runtime/LICENSE": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+    "save-converter/runtime/pyodide.mjs": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+    "save-converter/runtime/python_stdlib.zip": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+    "save-converter/runtime/pyodide.asm.mjs": "f7cdc8ece80678ceb712f8e65ebe6d3a83203a180c399865f49612a051693635",
+    "save-converter/runtime/CPYTHON_LICENSE": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+  }
+}

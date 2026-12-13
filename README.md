@@ -12,7 +12,7 @@ I've made a save converter for the older English releases of Dragonsden's Team R
 | --- | --- | --- | --- |
 | **Save converter v3** | English v1.0 or v1.5 Johto battery save or supported `.svs` | v3.0.4-format `.sav`; tested in v3.0.4, v3.0.5 and v3.0.6 | [Browser converter](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#convert-save) |
 | **Localisation fixes v2.1** | Exact clean SwiftGreninja unofficial English 3.06, CRC32 `9897DD8C` | Patched ROM, CRC32 `5900CAD8` | [Browser patcher](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation) / [BPS download](site/downloads/TRE_3.06_Convention_Fixes_v2.1.bps) |
-| **Original adaptive localisation patcher v2.1** | Checked 3.0.4 / 3.0.5 layouts and guarded 3.06-compatible fixes | Applicable selected fixes, technical report, BPS and undo BPS | [Original HTML](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/localisation/TRE_Convention_Fixes_Patcher_v2.1.html) |
+| **Original adaptive localisation patcher v2.1** | Checked 3.0.4 / 3.0.5 layouts and guarded 3.06-compatible fixes | Selected fixes, change report, BPS and undo BPS | [Website patcher](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation-patcher) / [Standalone HTML](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/localisation/TRE_Convention_Fixes_Patcher_v2.1.html) |
 
 Both tools run locally in your browser. You don't need the localisation patch to convert a save.
 
@@ -60,7 +60,7 @@ I've focused on text and UI fixes, rather than changing the game's mechanics. Th
 - Ability summary renderer, ability-name placement, description panel, line spacing and wrapping. The renderer checks 320 descriptions; 11 were reflowed without changing their words.
 - Continue screen badge display corrected by updating four moved flag references, including the relevant Sevii badge count. Does not award badges or change Rocket History.
 - Applicable earlier 3.06 graphical and interface localisation fixes, including interface labels, species categories, trainer class names and Rocket History/chronicle labels.
-- The full battle formatter was not ported to 3.06. The experimental 3.0.5 Hall of Fame hotfix is not included in this exact 3.06 BPS.
+- The full battle formatter wasn't ported to v3.0.6. The v3.0.5 Hall of Fame fix isn't included in the v3.0.6 BPS.
 
 <details>
 <summary>ROM and patch checksums</summary>
@@ -77,7 +77,7 @@ The BPS changes 30,728 bytes and matches the patched build byte-for-byte. The br
 
 ### Original adaptive HTML patcher
 
-I've also kept the original v2.1 patcher available. It checks whether each fix is compatible before applying it. It uses Spanish v3.0.4 and v3.0.5 and unofficial English v3.0.4 references, with specific guarded 3.06 ports. Its selectable modules include ability layout; English opening screen, status icons, Lv and HP lettering, MONEY label and item-menu layout; battle text and name/team formatting; remaining interface labels/descriptions; Continue badge count on verified v3.0.4/3.06; and an optional experimental v3.0.5 Hall of Fame bounds-check hotfix. The reported Hall of Fame crash wasn't reproduced, so the fix is still experimental.
+You can select individual fixes or click All in the website patcher. It checks each fix before applying it. The standalone HTML patcher is also available. It uses Spanish v3.0.4 and v3.0.5 and unofficial English v3.0.4 references, with specific guarded 3.06 ports. Its selectable modules include ability layout; English opening screen, status icons, Lv and HP lettering, MONEY label and item-menu layout; battle text and name/team formatting; remaining interface labels/descriptions; Continue badge count on verified v3.0.4/3.06; and the v3.0.5 Hall of Fame crash fix.
 
 If the code or data has moved, some fixes may be skipped. Check the report to see what was applied. I'd recommend the BPS patch above for the matching v3.0.6 ROM.
 

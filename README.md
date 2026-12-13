@@ -1,6 +1,6 @@
 <h1 align="center">Pokémon Team Rocket Edition</h1>
 <p align="center"><strong>Save Converter & English Localisation Fixes</strong></p>
-<p align="center"><a href="https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/"><strong>Visit the Team Rocket website</strong></a> &nbsp;|&nbsp; <a href="https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/save-converter/">Save converter</a> &nbsp;|&nbsp; <a href="https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation">Localisation fixes</a> &nbsp;|&nbsp; <a href="https://github.com/xbaconator9000x/Team-Rocket-Edition-Save-Converter-English/issues">Bug reports</a></p>
+<p align="center"><a href="https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/"><strong>Visit the Team Rocket website</strong></a> &nbsp;|&nbsp; <a href="https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#convert-save">Save converter</a> &nbsp;|&nbsp; <a href="https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation">Localisation fixes</a> &nbsp;|&nbsp; <a href="https://github.com/xbaconator9000x/Team-Rocket-Edition-Save-Converter-English/issues">Bug reports</a></p>
 
 ---
 
@@ -10,7 +10,7 @@ I put these tools together to help people keep playing Dragonsden's Team Rocket 
 
 | Tool | Compatible input | Output | Launch |
 | --- | --- | --- | --- |
-| **Save converter v3** | English v1.0 or v1.5 Johto battery save or supported `.svs` | v3.0.4-format `.sav`; beta tested in v3.0.5 | [Browser converter](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/save-converter/) |
+| **Save converter v3** | English v1.0 or v1.5 Johto battery save or supported `.svs` | v3.0.4-format `.sav`; tested in v3.0.4, v3.0.5 and v3.0.6 | [Browser converter](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#convert-save) |
 | **Localisation fixes v2.1** | Exact clean Swift Greninja unofficial English 3.06, CRC32 `9897DD8C` | Patched ROM, CRC32 `5900CAD8` | [Browser patcher](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation) / [BPS download](site/downloads/TRE_3.06_Convention_Fixes_v2.1.bps) |
 | **Original adaptive localisation patcher v2.1** | Checked 3.0.4 / 3.0.5 layouts and guarded 3.06-compatible fixes | Applicable selected fixes, technical report, BPS and undo BPS | [Original HTML](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/localisation/TRE_Convention_Fixes_Patcher_v2.1.html) |
 
@@ -18,7 +18,7 @@ You don't need to use the localisation patch to convert a save. The two tools ar
 
 ## Save converter v3
 
-Built for English v1.5 saves going to v3.0.4, beta tested in v3.0.5. V3 adds English v1.0 Johto support. Players have also reported successful conversions with the unofficial English v3.0.4 translation. Other target builds, including v3.0.6 and v3.1.0, haven't been directly verified. Keep a backup and check your save before you carry on.
+Built for English v1.5 saves going to v3.0.4. V3 adds English v1.0 Johto support. I've tested the converter successfully in v3.0.4, v3.0.5 and v3.0.6. Some translation issues remain in the English game. Players have also reported successful conversions with the unofficial English v3.0.4 translation. The v3.1.0 ROM and other newer target builds haven't been directly tested. Keep a backup and check your save before you carry on.
 
 The older English releases use a different save structure. Loading one directly in the newer game can result in a corrupted-save error, even if it works in the original game.
 
@@ -101,4 +101,4 @@ Pokémon and related trademarks belong to their respective owners, including Nin
 
 ## Repository maintenance
 
-The original converter interface and conversion engine are preserved. Large runtime and standalone assets are stored in verified archive parts and assembled for GitHub Pages. See [build and release verification](docs/BUILD.md). No complete GBA ROM or personal save is committed. The converter's engine package contains sparse reference metadata and a fresh target save template, not complete playable reference ROMs or player saves.
+The converter is integrated directly into the main website using the same underlying conversion engine. The original standalone offline download remains available. The legacy browser converter URL redirects to the integrated controls. Large runtime and standalone assets are stored in verified archive parts and assembled for GitHub Pages. See [build and release verification](docs/BUILD.md). No complete GBA ROM or personal save is committed. The converter's engine package contains sparse reference metadata and a fresh target save template, not complete playable reference ROMs or player saves.

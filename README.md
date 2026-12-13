@@ -4,9 +4,9 @@
 
 ---
 
-I put these tools together to help people keep playing Dragonsden's Team Rocket Edition without having to start their adventure again, and to tidy up some of the remaining English interface issues. These are independent fan-made tools. I haven't made a new translation or a new version of the game.
+I've put together a save converter for people who played the older English releases of Dragonsden's Team Rocket Edition and don't want to start over. I've also made a patch to fix some of the issues in SwiftGreninja's unofficial English translation.
 
-## Choose your tool
+## Downloads and patchers
 
 | Tool | Compatible input | Output | Launch |
 | --- | --- | --- | --- |
@@ -14,15 +14,15 @@ I put these tools together to help people keep playing Dragonsden's Team Rocket 
 | **Localisation fixes v2.1** | Exact clean SwiftGreninja unofficial English 3.06, CRC32 `9897DD8C` | Patched ROM, CRC32 `5900CAD8` | [Browser patcher](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation) / [BPS download](site/downloads/TRE_3.06_Convention_Fixes_v2.1.bps) |
 | **Original adaptive localisation patcher v2.1** | Checked 3.0.4 / 3.0.5 layouts and guarded 3.06-compatible fixes | Applicable selected fixes, technical report, BPS and undo BPS | [Original HTML](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/localisation/TRE_Convention_Fixes_Patcher_v2.1.html) |
 
-You don't need to use the localisation patch to convert a save. The two tools are completely separate. Both run locally on your device. No ROMs or personal saves are distributed or uploaded.
+You don't need to apply the localisation patch to use the save converter. Both tools run locally in your browser. Your ROM and save files aren't uploaded.
 
 ## Save converter v3
 
-Built for English v1.5 saves going to v3.0.4. V3 adds English v1.0 Johto support. I've tested the converter successfully in v3.0.4, v3.0.5 and v3.0.6. Some translation issues remain in the English game. Players have also reported successful conversions with the unofficial English v3.0.4 translation. The v3.1.0 ROM and other newer target builds haven't been directly tested. Keep a backup and check your save before you carry on.
+I originally made this to convert v1.5 saves to v3.0.4. I've since added support for v1.0 saves and tested the converter successfully in v3.0.5 and v3.0.6. Some translation issues remain in the English game. I've also had reports of it working with the unofficial English v3.0.4 translation. I haven't tested it in v3.1.0. Please keep a backup of your original save.
 
-The older English releases use a different save structure. Loading one directly in the newer game can result in a corrupted-save error, even if it works in the original game.
+If you've tried loading your old English save in one of the newer versions, you may have been told your save is corrupt. This is because the save data is stored differently, not necessarily because there's anything wrong with your original save.
 
-### What it carries over
+### What gets transferred?
 
 - Party and original 14 PC boxes, Pokémon species and forms, nicknames, original trainer names/IDs, personality, experience, moves, IVs, EVs, friendship, PP boosts, Pokérus, nature mints, markings, caught level and supported origin details. Box names, wallpapers and selected box are preserved.
 - Keeps existing abilities when available, even if the slot changes. Replacements are reported; Nidoking X's unavailable Adaptability becomes Sharpness. Party stats and levels are recalculated, damage adjusted for new HP, and fainted Pokémon stay fainted.
@@ -32,13 +32,13 @@ The older English releases use a different save structure. Loading one directly 
 - Rebuilds the save section layout, save counter, expanded storage, checksums and encryption. Validates trainer identity, Pokémon checksums/counts, OT details, money/coins and supported records. Original file is never overwritten.
 - Readable text and detailed JSON reports identify what was kept, changed, skipped or needs further testing.
 
-### Compatibility and limitations
+### Known limitations
 
-Use a normal 128 KiB `.sav` battery save; the optional 16-byte mGBA RTC trailer is accepted. Supported gzip-compressed VBA-family v10 `.svs` files recover only the last valid in-game save, not unsaved gameplay. Other save-state formats, ROMs and already-converted saves are not valid inputs. A save alone cannot reliably identify v1.0 versus v1.5.
+Select your original 128 KiB `.sav` file (the extra 16 bytes used by mGBA for RTC data are fine). If you're using a supported gzip-compressed VBA-family v10 `.svs` file, the converter will only recover the last valid in-game save, not the point you saved at using the emulator. Other save state formats, ROMs and saves that have already been converted aren't supported. The converter can't reliably tell v1.0 and v1.5 saves apart, so select the original version if you know it.
 
-Full campaign progression, every trainer flag, every move and unusual movement states aren't exhaustively tested. PC mail and some expanded structures aren't migrated; attached mail and certain unsupported Pokémon fields stop conversion. Daycare is excluded. Unknown species, items, caught locations or active Pokédex entries can stop conversion rather than silently discarding them. Two specific seen-only boss entries are an exception and explicitly reported. Target fields without an older equivalent use fresh-save defaults. Temporary local map changes may reset on first load.
+I haven't tested a full playthrough with a converted save or every trainer flag, move and unusual movement state. PC mail and some expanded structures aren't migrated; attached mail and certain unsupported Pokémon fields stop conversion. Daycare is excluded. Unknown species, items, caught locations or active Pokédex entries can stop conversion rather than silently discarding them. Two specific seen-only boss entries are an exception and explicitly reported. Target fields without an older equivalent use fresh-save defaults. Temporary local map changes may reset on first load.
 
-If you get an unmapped caught-location error, this doesn't necessarily mean your original save is corrupt. It means a caught-location ID could not be safely mapped by the converter. Use the latest version and report the exact error if it persists.
+If you get an error relating to an unmapped caught location, it's likely that the converter doesn't know what that location ID corresponds to in the newer game. It doesn't necessarily mean your save is corrupt. If you're using the latest converter and still getting the error, please let me know.
 
 [Full patch notes and ability table changes](site/downloads/TRE_Save_Converter_v3_Patch_Notes.txt) · [Offline converter ZIP](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/downloads/Rocket_Save_Patcher.zip) · [Standalone HTML](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/downloads/TRE_Save_Converter_v3.html).
 
@@ -46,9 +46,9 @@ If you get an unmapped caught-location error, this doesn't necessarily mean your
 
 These fixes are intended for **SwiftGreninja's unofficial English translation**. All credit for the translation goes to SwiftGreninja. I didn't develop or distribute that translation and won't provide a download or instructions to obtain it. As far as I'm aware, that particular unofficial translation isn't officially hosted elsewhere. It may be discussed through unofficial community channels on the game's official Discord; please respect the server's rules and the original team's work.
 
-The aim is to improve English conventions, not rewrite the story or change gameplay mechanics. This isn't a patch that translates the Spanish game into English.
+I've mainly focused on fixing text and UI issues. This isn't a patch to translate the Spanish ROM into English, and I haven't intentionally changed the game's mechanics.
 
-### Exact 3.06 BPS
+### Patch for unofficial English v3.0.6
 
 - Ability summary renderer, ability-name placement, description panel, line spacing and wrapping. The renderer checks 320 descriptions; 11 were reflowed without changing their words.
 - Continue screen badge display corrected by updating four moved flag references, including the relevant Sevii badge count. Does not award badges or change Rocket History.
@@ -65,9 +65,9 @@ The BPS changes 30,728 bytes and reproduces the supplied patched build byte-for-
 
 ### Original adaptive HTML patcher
 
-The original v2.1 patcher remains available for individually guarded fixes. It uses Spanish v3.0.4 and v3.0.5 and unofficial English v3.0.4 references, with specific guarded 3.06 ports. Its selectable modules include ability layout; English opening screen, status icons, Lv and HP lettering, MONEY label and item-menu layout; battle text and name/team formatting; remaining interface labels/descriptions; Continue badge count on verified v3.0.4/3.06; and an optional experimental v3.0.5 Hall of Fame bounds-check hotfix. The reported Hall of Fame crash wasn't reproduced, so the fix is still experimental.
+I've also kept the original v2.1 patcher available. It checks whether each fix is compatible before applying it. It uses Spanish v3.0.4 and v3.0.5 and unofficial English v3.0.4 references, with specific guarded 3.06 ports. Its selectable modules include ability layout; English opening screen, status icons, Lv and HP lettering, MONEY label and item-menu layout; battle text and name/team formatting; remaining interface labels/descriptions; Continue badge count on verified v3.0.4/3.06; and an optional experimental v3.0.5 Hall of Fame bounds-check hotfix. The reported Hall of Fame crash wasn't reproduced, so the fix is still experimental.
 
-Some fixes may not match newer layouts. The patcher reports what it applied or retained. Not every module works on every release. The fixed BPS above is the recommended route if your input matches the exact 3.06 fingerprint.
+Some of the fixes won't work in newer versions if the relevant code or data has moved. Check the report to see which fixes were actually applied. If you're using the matching v3.0.6 ROM, I'd recommend using the BPS patch above.
 
 ## Changelog
 
@@ -77,13 +77,13 @@ Some fixes may not match newer layouts. The patcher reports what it applied or r
 
 ## Testing and bug reports
 
-If something doesn't work, please let me know. Include your source and target game versions, emulator, exact error, location and reproduction steps. For the converter, include the downloaded report; if you're comfortable sharing the original save privately it can help reproduce a problem. For localisation, screenshots and the technical change report are useful. Please don't post ROMs, personal save files or personal information in public GitHub issues.
+If you find a bug, please let me know! Include your source and target game versions, emulator, exact error, location and reproduction steps. For the converter, include the downloaded report; if you're comfortable sharing the original save privately it can help reproduce a problem. For localisation, screenshots and the technical change report are useful. Please don't post ROMs, personal save files or personal information in public GitHub issues.
 
 [Report a bug](https://github.com/xbaconator9000x/Team-Rocket-Edition-Save-Converter-English/issues).
 
 ## Credits
 
-Full credit for the original game, story, world, maps, scripts, artwork, music, mechanics and original releases goes to **Dragonsden and the original Team Rocket Edition development team**. These tools wouldn't exist without their work. Please support the original project.
+Full credit for the original game, story, world, maps, scripts, artwork, music, mechanics and original releases goes to **Dragonsden and the original Team Rocket Edition development team**. Please support the original project.
 
 - [Original project's PokéCommunity thread](https://www.pokecommunity.com/threads/pok%C3%A9mon-team-rocket-edition-dragonsden-version-kanto-sevii-johto-next-release-dlc-season-4.527368/)
 - [Official community Discord](https://discord.com/servers/pokemon-team-rocket-edition-953346204601815140)

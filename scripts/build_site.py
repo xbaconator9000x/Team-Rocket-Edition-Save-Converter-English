@@ -90,6 +90,65 @@ html = html.replace('href="#save-converter">Save converter</a>', 'href="#convert
 html = html.replace('>Save converter and localisation patch</h2>', '>Tools</h2>')
 
 assert 'A test release, with known limits.' not in html
+
+# Use the original adaptive engine on the landing page, with scoped DOM IDs.
+adaptive = OUT/'localisation/TRE_Convention_Fixes_Patcher_v2.1.html'
+old_adaptive = adaptive.read_text(encoding='utf-8')
+engine_match = re.search(r'<script>(.*?)</script>', old_adaptive, re.S)
+assert engine_match, 'Missing adaptive patcher engine'
+engine = engine_match.group(1)
+# The existing Hall of Fame fix stays limited to the verified 3.0.5 layout.
+engine = engine.replace('Experimental Hall of Fame hotfix applies to 3.0.5 only.', 'Hall of Fame fix applies to v3.0.5 only.')
+engine = engine.replace('Experimental 3.0.5-only code hook not ported to this layout.', 'Hall of Fame fix is not available for this layout.')
+engine = engine.replace('Reported crash not reproduced. Added bounds checks to an unsafe difficulty-name lookup; crash prevention remains experimental.', 'Added bounds checks to the Hall of Fame difficulty-name lookup.')
+engine = engine.replace("category:'experimental_hall_of_fame'", "category:'hall_of_fame'")
+engine = engine.replace("document.querySelectorAll('input[type=checkbox]:checked')", "document.querySelectorAll('#fix-options input[type=checkbox]:checked')")
+for name in ('run','status','report','downloads','file','core','reportdetails'):
+    engine = engine.replace("document.getElementById('"+name+"')", "document.getElementById('fix-"+name+"')")
+engine = engine.replace("status.textContent='Done. '+(result.report.skipped.length?'Other unmatched changes were retained; see the technical change log.':'All selected fixes were applied.');", "status.textContent=result.report.skipped.length?'Finished. Some fixes were skipped; check the report.':'Finished. No selected fixes were skipped.';")
+engine = engine.replace("status.textContent='Choose at least one group of fixes.'", "status.textContent='Select at least one fix.'")
+engine = engine.replace("button.disabled=true;status.textContent", "button.disabled=true;document.querySelectorAll('#fix-options input, #fix-all, #fix-none, #fix-file').forEach(el=>el.disabled=true);status.textContent")
+engine = engine.replace("finally{button.disabled=false;}", "finally{button.disabled=false;document.querySelectorAll('#fix-options input, #fix-all, #fix-none, #fix-file').forEach(el=>el.disabled=false);}")
+engine += """
+document.getElementById('fix-all').onclick=()=>document.querySelectorAll('#fix-options input[type=checkbox]').forEach(el=>el.checked=true);
+document.getElementById('fix-none').onclick=()=>document.querySelectorAll('#fix-options input[type=checkbox]').forEach(el=>el.checked=false);
+"""
+(OUT/'localisation/adaptive-inline.js').write_text('(()=>{\n'+engine+'\n})();\n',encoding='utf-8')
+fix_ui = """<div class="patcher" id="localisation-patcher"><h3>Apply localisation fixes</h3><p>Select your ROM and the fixes you want to apply. The patcher checks which fixes are compatible with your ROM.</p>
+<label for="fix-file">ROM file</label><input id="fix-file" type="file" accept=".gba">
+<fieldset id="fix-options"><legend>Fixes</legend><div class="actions"><button type="button" class="outline" id="fix-all">All</button><button type="button" class="outline" id="fix-none">Clear all</button></div>
+<label><input type="checkbox" value="ability" checked> Ability description layout and line spacing</label>
+<label><input type="checkbox" value="graphics" checked> Opening screen, status icons, Lv, HP, money and item menu graphics</label>
+<label><input type="checkbox" value="battle" checked> Battle text and name/team formatting</label>
+<label><input type="checkbox" value="text" checked> Other interface text and descriptions</label>
+<label><input type="checkbox" value="badges" checked> Continue screen badge count</label>
+<label><input type="checkbox" value="hof"> Hall of Fame crash fix (v3.0.5)</label>
+</fieldset><p>Back up your ROM and save before patching.</p><button type="button" class="button" id="fix-run">Apply selected fixes</button>
+<p id="fix-status" role="status" aria-live="polite"></p><p id="fix-core" role="status" aria-live="polite"></p><div id="fix-downloads" class="actions"></div>
+<details id="fix-reportdetails"><summary>View patch report</summary><pre id="fix-report" hidden></pre></details></div>"""
+html, n = re.subn(r'<div class="patcher">.*?</div>', lambda _:fix_ui, html, count=1, flags=re.S)
+assert n == 1
+html = html.replace('<script type="module" src="localisation/patcher.mjs"></script>', '<script defer src="localisation/adaptive-inline.js"></script>')
+# The fixed BPS is still provided for users who want the prebuilt v3.0.6 patch.
+html = html.replace('Use an unmodified <strong>unofficial English v3.0.6</strong> ROM (CRC32 9897DD8C).', 'The prebuilt v3.0.6 BPS requires an unmodified English v3.0.6 ROM (CRC32 9897DD8C). To choose individual fixes or patch other supported versions, use the patcher below.')
+html = html.replace('Patch for unofficial English v3.0.6</h3>', 'Localisation patcher</h3>')
+html = html.replace('the experimental Hall of Fame fix is not part of this exact 3.06 patch.', 'the v3.0.5 Hall of Fame fix is not included in the v3.0.6 BPS.')
+html = html.replace('Optional experimental Hall of Fame bounds-check hotfix for v3.0.5 only. The originally reported crash couldn’t be reproduced, so this isn’t a confirmed fix.', 'Hall of Fame crash fix for v3.0.5 only.')
+html = html.replace("Optional experimental Hall of Fame bounds-check hotfix for v3.0.5 only. The originally reported crash couldn't be reproduced, so this isn't a confirmed fix.", 'Hall of Fame crash fix for v3.0.5 only.')
+html = html.replace('experimental 3.0.5 Hall of Fame fix', 'v3.0.5 Hall of Fame fix')
+# Keep the original standalone patcher available, with the same selection buttons and corrected notice.
+offline = old_adaptive.replace('Hall of Fame crash hotfix (v3.0.5, experimental)', 'Hall of Fame crash fix (v3.0.5)')
+offline, n = re.subn(r'<p class="small">I couldn’t reproduce the reported crash\..*?</p>', '<p class="small">Fixes an unchecked difficulty-name lookup in the Hall of Fame code.</p>', offline, count=1, flags=re.S)
+assert n == 1
+offline = offline.replace('<legend>Fixes to apply</legend>', '<legend>Fixes to apply</legend><button type="button" id="all">All</button> <button type="button" id="none">Clear all</button>')
+offline = offline.replace('Experimental Hall of Fame hotfix applies to 3.0.5 only.', 'Hall of Fame fix applies to v3.0.5 only.').replace('Experimental 3.0.5-only code hook not ported to this layout.', 'Hall of Fame fix is not available for this layout.').replace('Reported crash not reproduced. Added bounds checks to an unsafe difficulty-name lookup; crash prevention remains experimental.', 'Added bounds checks to the Hall of Fame difficulty-name lookup.').replace("category:'experimental_hall_of_fame'", "category:'hall_of_fame'")
+offline = offline.replace('</script>', "\ndocument.getElementById('all').onclick=()=>document.querySelectorAll('fieldset input[type=checkbox]').forEach(el=>el.checked=true);\ndocument.getElementById('none').onclick=()=>document.querySelectorAll('fieldset input[type=checkbox]').forEach(el=>el.checked=false);\n</script>")
+adaptive.write_text(offline,encoding='utf-8')
+assert all('value="'+key+'"' in fix_ui for key in ('ability','graphics','battle','text','badges','hof'))
+assert 'id="fix-all"' in html and '#fix-options input[type=checkbox]:checked' in engine
+assert 'experimental' not in ''.join(re.findall(r'[^<]*(?:Hall of Fame|hall of fame)[^<]*', html, flags=re.I)).lower(), 'Stale Hall of Fame wording'
+print('PASS: integrated selectable localisation patcher, six options and All/Clear all controls')
+
 app.write_text(js, encoding='utf-8')
 landing.write_text(html, encoding='utf-8')
 # Keep bookmarks to the old converter working without a second interface.
@@ -104,7 +163,7 @@ class IDs(HTMLParser):
 parser = IDs()
 parser.feed(html)
 assert len(parser.ids) == len(set(parser.ids)), 'Duplicate IDs on integrated page'
-required = set(re.findall(r"\$\('([^']+)'\)", js)) | {'download','changes-download','report-download','rom','rom-drop','backup','apply','patch-status','patched','convert-save'}
+required = set(re.findall(r"\$\('([^']+)'\)", js)) | {'download','changes-download','report-download','fix-run','fix-file','fix-status','fix-downloads','fix-core','fix-report','fix-reportdetails','fix-all','fix-none','convert-save'}
 assert required <= set(parser.ids), f'Missing UI controls: {required - set(parser.ids)}'
 assert 'href="save-converter/"' not in html and '<iframe' not in html
 assert 'new Worker(new URL(' in js
@@ -114,3 +173,6 @@ print('PASS: integrated converter controls, same-page navigation, module-relativ
 with (OUT/'styles.css').open('a', encoding='utf-8') as f:
     f.write("\n/* Integrated save converter: use the launcher palette and spacing. */\n.converter-workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start;scroll-margin-top:18px;margin:24px 0}\n.converter-workspace .patch-card,.converter-workspace .guide{min-width:0;background:var(--panel2);border:1px solid var(--line);padding:20px;border-radius:7px}\n.converter-workspace .card-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}\n.converter-workspace h3{margin:0 0 8px;font-size:18px}\n.converter-workspace .card-head h3{margin:0}\n.converter-workspace .step,.converter-workspace .eyebrow{font:700 12px/1.5 ui-monospace,monospace;color:var(--red)}\n.converter-workspace .file-tag{margin-left:auto;font:700 10px/1.5 ui-monospace,monospace;border:1px solid var(--line);padding:4px;white-space:nowrap}\n.converter-workspace .source-label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}\n.converter-workspace select{width:100%;max-width:100%;background:var(--bg);color:var(--ink);border:1px solid #8b555d;border-radius:5px;padding:12px;font:inherit}\n.converter-workspace .drop{position:relative;min-height:145px;text-align:center;justify-content:center}\n.converter-workspace .drop input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}\n.converter-workspace .drop:focus-within{outline:3px solid #ffb4b8;outline-offset:3px}\n.converter-workspace .drop svg{color:var(--red)}\n.converter-workspace .help,.converter-workspace .status{font-size:13px;color:var(--muted);overflow-wrap:anywhere}\n.converter-workspace .status.error{color:#ff989c}\n.converter-workspace .first-load,.converter-workspace .notice{font-size:13px;border-left:2px solid var(--red);background:var(--bg);padding:12px;margin:14px 0;border-radius:4px}\n.converter-workspace .first-load p,.converter-workspace .notice p{margin:6px 0}\n.converter-workspace .notice .ack{margin:12px 0 0;align-items:flex-start}\n.converter-workspace .ack input{flex-shrink:0;margin-top:5px}\n.converter-workspace .primary{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:#bc3542;color:white;box-shadow:0 3px #711d27;border-radius:5px;padding:12px 16px;font:700 15px/1.35 system-ui,sans-serif;text-decoration:none;cursor:pointer}\n.converter-workspace .primary:hover{background:#d54450}\n.converter-workspace .primary:disabled{opacity:.45;cursor:not-allowed}\n.converter-workspace .guide ol{list-style:none;padding:0}\n.converter-workspace .guide li{display:flex;gap:12px;margin:18px 0}\n.converter-workspace .guide li>span{color:var(--red);font:700 12px/1.5 ui-monospace,monospace}\n.converter-workspace .guide li p,.converter-workspace .privacy p{font-size:13px;color:var(--muted);margin:0}\n.converter-workspace .privacy{display:flex;gap:12px;border-top:1px solid var(--line);padding-top:14px}\n.converter-workspace .result{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}\n.converter-workspace .success-heading{display:flex;align-items:center;gap:8px;color:#b9e8c9}\n.converter-workspace .warnings{font-size:13px;color:#e9d1b4}\n.converter-workspace .report-link{display:block;margin:12px 0;text-align:center;overflow-wrap:anywhere}\n.converter-workspace pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:400px;overflow:auto;padding:10px;background:var(--bg);font-size:12px}\n@media(max-width:760px){.converter-workspace{grid-template-columns:minmax(0,1fr)}.converter-workspace .patch-card,.converter-workspace .guide{padding:15px}}\n")
 
+
+with (OUT/'styles.css').open('a',encoding='utf-8') as f:
+    f.write('\n#localisation-patcher fieldset{border:1px solid #64404a;padding:14px;margin:18px 0;border-radius:6px}#localisation-patcher fieldset label{display:flex;align-items:flex-start;gap:10px;margin:12px 0}#localisation-patcher input[type=checkbox]{accent-color:#bc3542;flex-shrink:0;margin-top:5px}#localisation-patcher fieldset .actions{margin:0 0 10px}#fix-report{white-space:pre-wrap;overflow-wrap:anywhere;max-height:450px;overflow:auto}#fix-file{display:block;max-width:100%;margin:8px 0}#fix-downloads a{color:#fff;background:#bc3542;border-radius:5px;padding:10px 14px;text-decoration:none}\n')

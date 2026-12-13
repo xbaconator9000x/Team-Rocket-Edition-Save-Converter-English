@@ -64,7 +64,7 @@ js = replace_once(js, "new Worker('./worker.mjs?v=v3-restored',{type:'module'})"
 app.write_text(js, encoding='utf-8')
 landing.write_text(html, encoding='utf-8')
 # Keep bookmarks to the old converter working without a second interface.
-legacy.write_text('<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=../#convert-save"><title>Team Rocket Edition Save Converter</title><link rel="canonical" href="../"></head><body><p>The converter is now part of the main website. <a href="../#convert-save">Open the save converter</a>.</p></body></html>\\n', encoding='utf-8')
+legacy.write_text('<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=../#convert-save"><title>Team Rocket Edition Save Converter</title><link rel="canonical" href="../"></head><body><p>The converter is now part of the main website. <a href="../#convert-save">Open the save converter</a>.</p></body></html>\n', encoding='utf-8')
 # Ensure the two tools' DOM contracts can coexist without duplicate IDs.
 class IDs(HTMLParser):
     def __init__(self):
@@ -75,7 +75,7 @@ class IDs(HTMLParser):
 parser = IDs()
 parser.feed(html)
 assert len(parser.ids) == len(set(parser.ids)), 'Duplicate IDs on integrated page'
-required = set(re.findall(r"\\$\\('([^']+)'\\)", js)) | {'download','changes-download','report-download','rom','rom-drop','backup','apply','patch-status','patched','convert-save'}
+required = set(re.findall(r"\$\('([^']+)'\)", js)) | {'download','changes-download','report-download','rom','rom-drop','backup','apply','patch-status','patched','convert-save'}
 assert required <= set(parser.ids), f'Missing UI controls: {required - set(parser.ids)}'
 assert 'href="save-converter/"' not in html and '<iframe' not in html
 assert 'new Worker(new URL(' in js

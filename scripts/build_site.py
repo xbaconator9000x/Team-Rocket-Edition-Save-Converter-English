@@ -45,7 +45,7 @@ def replace_once(text, old, new):
 landing = OUT/'index.html'
 legacy = OUT/'save-converter/index.html'
 app = OUT/'save-converter/app.mjs'
-html = landing.read_text(encoding='utf-8')
+html = landing.read_text(encoding='utf-8').replace('Swift Greninja', 'SwiftGreninja')
 original = legacy.read_text(encoding='utf-8')
 workspace = re.search(r'<section class="workspace" aria-label="Save converter">.*?</aside></section>', original, re.S)
 assert workspace, 'Original converter controls not found'

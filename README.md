@@ -4,21 +4,21 @@
 
 ---
 
-I made this save converter for people who have been playing the official English release of Dragonsden's Team Rocket Edition and want to catch up with the newer unofficial English releases without starting over. I've also made some localisation fixes for SwiftGreninja's unofficial translation.
+I made this save converter for people who have been playing the official English release of Dragonsden's Team Rocket Edition and want to catch up with the newer Unofficial TRE releases without starting over. I've also made some localisation fixes for Unofficial TRE, the English translation by SwiftGreninja.
 
 ## Downloads and patchers
 
 | Tool | Compatible input | Output | Launch |
 | --- | --- | --- | --- |
 | **Save converter v3** | English v1.0 or v1.5 Johto battery save or supported `.svs` | v3.0.4-format `.sav`; tested in v3.0.4, v3.0.5 and v3.0.6 | [Browser converter](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#convert-save) |
-| **Localisation fixes v2.1** | Exact clean SwiftGreninja unofficial English 3.06, CRC32 `9897DD8C` | Patched ROM, CRC32 `5900CAD8` | [Browser patcher](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation) / [BPS download](site/downloads/TRE_3.06_Convention_Fixes_v2.1.bps) |
+| **Localisation fixes v2.1** | Exact clean Unofficial TRE v3.0.6 (SwiftGreninja), CRC32 `9897DD8C` | Patched ROM, CRC32 `5900CAD8` | [Browser patcher](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation) / [BPS download](site/downloads/TRE_3.06_Convention_Fixes_v2.1.bps) |
 | **Original adaptive localisation patcher v2.1** | Checked 3.0.4 / 3.0.5 layouts and guarded 3.06-compatible fixes | Selected fixes, change report, BPS and undo BPS | [Website patcher](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation-patcher) / [Standalone HTML](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/localisation/TRE_Convention_Fixes_Patcher_v2.1.html) |
 
 Both tools run locally in your browser. You don't need the localisation patch to convert a save.
 
 ## Save converter v3
 
-I originally made this for v1.5 saves and have since added v1.0 support. It's been tested and works in v3.0.4, v3.0.5 and v3.0.6. I've also had reports of it working with the unofficial English v3.0.4 translation. Some translation issues remain in the English game. I haven't tested it in v3.1.0.
+I originally made this for v1.5 saves and have since added v1.0 support. It's been tested and works in v3.0.4, v3.0.5 and v3.0.6. I've also had reports of it working with Unofficial TRE v3.0.4. Some translation issues remain in the English game. I haven't tested it in v3.1.0.
 
 Saves from the official English v1.0 and v1.5 Johto releases aren't normally compatible with v3.0 onwards. The converter updates your old save to the newer format so you can keep your Pokémon, items and progress.
 
@@ -51,11 +51,11 @@ An unmapped caught-location error means the converter couldn't match that locati
 
 ## English localisation fixes v2.1
 
-This patch is for **SwiftGreninja's unofficial English translation**. All credit for the translation goes to SwiftGreninja. I won't be distributing it or providing instructions on how to obtain it. As far as I'm aware, it isn't officially hosted elsewhere. You may be able to find out more through unofficial channels on the game's official Discord.
+This patch is for **Unofficial TRE (SwiftGreninja's English translation)**. All credit for the translation goes to SwiftGreninja. I won't be distributing it or providing instructions on how to obtain it. As far as I'm aware, it isn't officially hosted elsewhere. You may be able to find out more through unofficial channels on the game's official Discord.
 
 I've focused on text and UI fixes, rather than changing the game's mechanics. This isn't a translation patch for the Spanish ROM.
 
-### Patch for unofficial English v3.0.6
+### Patch for Unofficial TRE v3.0.6
 
 - Ability summary renderer, ability-name placement, description panel, line spacing and wrapping. The renderer checks 320 descriptions; 11 were reflowed without changing their words.
 - Continue screen badge display corrected by updating four moved flag references, including the relevant Sevii badge count. Does not award badges or change Rocket History.
@@ -77,7 +77,7 @@ The BPS changes 30,728 bytes and matches the patched build byte-for-byte. The br
 
 ### Original adaptive HTML patcher
 
-You can select individual fixes or click All in the website patcher. It checks each fix before applying it. The standalone HTML patcher is also available. It uses Spanish v3.0.4 and v3.0.5 and unofficial English v3.0.4 references, with specific guarded 3.06 ports. Its selectable modules include ability layout; English opening screen, status icons, Lv and HP lettering, MONEY label and item-menu layout; battle text and name/team formatting; remaining interface labels/descriptions; Continue badge count on verified v3.0.4/3.06; and the v3.0.5 Hall of Fame crash fix.
+You can select individual fixes or click All in the website patcher. It checks each fix before applying it. The standalone HTML patcher is also available. It uses Spanish v3.0.4 and v3.0.5 and Unofficial TRE v3.0.4 references, with specific guarded 3.06 ports. Its selectable modules include ability layout; English opening screen, status icons, Lv and HP lettering, MONEY label and item-menu layout; battle text and name/team formatting; remaining interface labels/descriptions; Continue badge count on verified v3.0.4/3.06; and the v3.0.5 Hall of Fame crash fix.
 
 If the code or data has moved, some fixes may be skipped. Check the report to see what was applied. I'd recommend the BPS patch above for the matching v3.0.6 ROM.
 
@@ -101,7 +101,7 @@ Full credit for the original game, story, world, maps, scripts, artwork, music, 
 - [Official community Discord](https://discord.com/servers/pokemon-team-rocket-edition-953346204601815140)
 - [DragonsdenRomHacking on YouTube](https://www.youtube.com/channel/UCd67s4ZEA535H1jU1FmToRw)
 
-**SwiftGreninja** -- credit for the unofficial English translation that the localisation fixes are designed for. The translation itself isn't distributed here.
+**SwiftGreninja** -- credit for Unofficial TRE, the English translation these fixes are designed for. The translation itself isn't distributed here.
 
 **Original English translation contributors** -- credit for the earlier English releases used as save-conversion references.
 

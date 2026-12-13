@@ -4,7 +4,7 @@
 
 ---
 
-I've made a save converter for the older English releases of Dragonsden's Team Rocket Edition, along with some localisation fixes for SwiftGreninja's unofficial translation.
+I made this save converter for people who have been playing the official English release of Dragonsden's Team Rocket Edition and want to catch up with the newer unofficial English releases without starting over. I've also made some localisation fixes for SwiftGreninja's unofficial translation.
 
 ## Downloads and patchers
 
@@ -20,7 +20,7 @@ Both tools run locally in your browser. You don't need the localisation patch to
 
 I originally made this for v1.5 saves and have since added v1.0 support. It's been tested and works in v3.0.4, v3.0.5 and v3.0.6. I've also had reports of it working with the unofficial English v3.0.4 translation. Some translation issues remain in the English game. I haven't tested it in v3.1.0.
 
-The older English releases use a different save format, which is why you can get a corrupted save error when loading an old save in a newer ROM.
+Saves from the official English v1.0 and v1.5 Johto releases aren't normally compatible with v3.0 onwards. The converter updates your old save to the newer format so you can keep your Pokémon, items and progress.
 
 ### What gets transferred?
 

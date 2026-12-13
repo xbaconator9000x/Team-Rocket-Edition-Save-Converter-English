@@ -77,7 +77,7 @@ html, n = re.subn(r'<div class="first-load"><strong>Map and location fixes</stro
 assert n == 1
 html, n = re.subn(r'<h3>What gets transferred\?</h3>(<ul>.*?</ul>)', r'<p>Transfers your party, PC boxes, items, money, badges, Pokédex, mapped story progress and location.</p><details><summary>Full list of transferred data</summary>\1</details>', html, count=1, flags=re.S)
 assert n == 1
-html, n = re.subn(r'<h3>Known limitations</h3>(<p>.*?</p>)(<p>.*?</p>)', r'<p><strong>Known limitations:</strong> Daycare and PC mail aren't transferred. Some story flags and unsupported data may be skipped or cause conversion to fail.</p><details><summary>Save formats and other limitations</summary>\1\2</details>', html, count=1, flags=re.S)
+html, n = re.subn(r'<h3>Known limitations</h3>(<p>.*?</p>)(<p>.*?</p>)', r'<p><strong>Known limitations:</strong> Daycare and PC mail are not transferred. Some story flags and unsupported data may be skipped or cause conversion to fail.</p><details><summary>Save formats and other limitations</summary>\1\2</details>', html, count=1, flags=re.S)
 assert n == 1
 # Put the controls before the detailed compatibility table.
 html, n = re.subn(r'(<div class="table-wrap"><table><thead><tr><th>Original save</th>.*?</table></div>)\s*(<section class="converter-workspace".*?</aside></section>)', r'\2<details><summary>Supported versions</summary>\1</details>', html, count=1, flags=re.S)

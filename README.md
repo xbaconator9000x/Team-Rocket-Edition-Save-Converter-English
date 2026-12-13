@@ -11,7 +11,7 @@ I put these tools together to help people keep playing Dragonsden's Team Rocket 
 | Tool | Compatible input | Output | Launch |
 | --- | --- | --- | --- |
 | **Save converter v3** | English v1.0 or v1.5 Johto battery save or supported `.svs` | v3.0.4-format `.sav`; tested in v3.0.4, v3.0.5 and v3.0.6 | [Browser converter](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#convert-save) |
-| **Localisation fixes v2.1** | Exact clean Swift Greninja unofficial English 3.06, CRC32 `9897DD8C` | Patched ROM, CRC32 `5900CAD8` | [Browser patcher](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation) / [BPS download](site/downloads/TRE_3.06_Convention_Fixes_v2.1.bps) |
+| **Localisation fixes v2.1** | Exact clean SwiftGreninja unofficial English 3.06, CRC32 `9897DD8C` | Patched ROM, CRC32 `5900CAD8` | [Browser patcher](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation) / [BPS download](site/downloads/TRE_3.06_Convention_Fixes_v2.1.bps) |
 | **Original adaptive localisation patcher v2.1** | Checked 3.0.4 / 3.0.5 layouts and guarded 3.06-compatible fixes | Applicable selected fixes, technical report, BPS and undo BPS | [Original HTML](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/localisation/TRE_Convention_Fixes_Patcher_v2.1.html) |
 
 You don't need to use the localisation patch to convert a save. The two tools are completely separate. Both run locally on your device. No ROMs or personal saves are distributed or uploaded.
@@ -44,7 +44,7 @@ If you get an unmapped caught-location error, this doesn't necessarily mean your
 
 ## English localisation fixes v2.1
 
-These fixes are intended for **Swift Greninja's unofficial English translation**. All credit for the translation goes to Swift Greninja. I didn't develop or distribute that translation and won't provide a download or instructions to obtain it. As far as I'm aware, that particular unofficial translation isn't officially hosted elsewhere. It may be discussed through unofficial community channels on the game's official Discord; please respect the server's rules and the original team's work.
+These fixes are intended for **SwiftGreninja's unofficial English translation**. All credit for the translation goes to SwiftGreninja. I didn't develop or distribute that translation and won't provide a download or instructions to obtain it. As far as I'm aware, that particular unofficial translation isn't officially hosted elsewhere. It may be discussed through unofficial community channels on the game's official Discord; please respect the server's rules and the original team's work.
 
 The aim is to improve English conventions, not rewrite the story or change gameplay mechanics. This isn't a patch that translates the Spanish game into English.
 
@@ -89,7 +89,7 @@ Full credit for the original game, story, world, maps, scripts, artwork, music, 
 - [Official community Discord](https://discord.com/servers/pokemon-team-rocket-edition-953346204601815140)
 - [DragonsdenRomHacking on YouTube](https://www.youtube.com/channel/UCd67s4ZEA535H1jU1FmToRw)
 
-**Swift Greninja** -- credit for the unofficial English translation that the localisation fixes are designed for. The translation itself isn't distributed here.
+**SwiftGreninja** -- credit for the unofficial English translation that the localisation fixes are designed for. The translation itself isn't distributed here.
 
 **Original English translation contributors** -- credit for the earlier English releases used as save-conversion references.
 

@@ -149,6 +149,32 @@ assert 'id="fix-all"' in html and '#fix-options input[type=checkbox]:checked' in
 assert 'experimental' not in ''.join(re.findall(r'[^<]*(?:Hall of Fame|hall of fame)[^<]*', html, flags=re.I)).lower(), 'Stale Hall of Fame wording'
 print('PASS: integrated selectable localisation patcher, six options and All/Clear all controls')
 
+# Exercise the generated browser script with a small DOM stub; no ROM needed.
+import subprocess
+subprocess.run(['node','--check',str(OUT/'localisation/adaptive-inline.js')],check=True)
+subprocess.run(['node','-e',"""
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const boxes=['ability','graphics','battle','text','badges','hof'].map(value=>({value,checked:false,disabled:false}));
+const ids=Object.fromEntries(['run','status','report','downloads','file','core','reportdetails','all','none'].map(id=>['fix-'+id,{files:[],textContent:'',disabled:false}]));
+const document={getElementById(id){assert.ok(ids[id],id);return ids[id];},querySelectorAll(s){
+ if(s==='#fix-options input[type=checkbox]')return boxes;
+ if(s==='#fix-options input[type=checkbox]:checked')return boxes.filter(x=>x.checked);
+ throw Error('Unexpected selector '+s);
+}};
+vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),{document,TextEncoder,Uint8Array,DataView,console});
+ids['fix-all'].onclick();
+assert.equal(boxes.filter(x=>x.checked).length,6);
+assert.ok(boxes.find(x=>x.value==='hof').checked);
+boxes.find(x=>x.value==='battle').checked=false;
+assert.equal(boxes.filter(x=>x.checked).length,5);
+ids['fix-none'].onclick();
+assert.equal(boxes.filter(x=>x.checked).length,0);
+ids['fix-run'].onclick();
+assert.equal(ids['fix-status'].textContent,'Choose a ROM first.');
+console.log('PASS: All, Clear all, individual selections and missing-ROM guard');
+""",str(OUT/'localisation/adaptive-inline.js')],check=True)
+
+
 app.write_text(js, encoding='utf-8')
 landing.write_text(html, encoding='utf-8')
 # Keep bookmarks to the old converter working without a second interface.

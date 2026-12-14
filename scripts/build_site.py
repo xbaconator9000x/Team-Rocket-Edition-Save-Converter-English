@@ -183,6 +183,12 @@ console.log('PASS: All, Clear all, individual selections and missing-ROM guard')
 
 
 app.write_text(js, encoding='utf-8')
+# Send player bug reports to the dedicated Tally form; retain GitHub for technical issues.
+bug_form = 'https://tally.so/r/X5e1qg'
+bug_section = """<section class="window" id="report"><h2>Bug reports</h2><div class="body"><p>If you find a bug with the save converter or localisation patch, please let me know!</p><p>Include your game versions, emulator and what happened. Screenshots, videos and the converter or patcher report are helpful. You don't need to provide any personal information. Please don't upload ROMs, patches or save files.</p><div class="actions"><a class="button" href="https://tally.so/r/X5e1qg">Submit a bug report</a><a class="outline" href="https://github.com/xbaconator9000x/Team-Rocket-Edition-Save-Converter-English/issues">GitHub issues</a></div></div></section>"""
+html, n = re.subn(r'<section class="window" id="report">.*?</section>', lambda _:bug_section, html, count=1, flags=re.S)
+assert n == 1 and bug_form in html, 'Bug report form link missing'
+
 landing.write_text(html, encoding='utf-8')
 # Keep bookmarks to the old converter working without a second interface.
 legacy.write_text('<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=../#convert-save"><title>Team Rocket Edition Save Converter</title><link rel="canonical" href="../"></head><body><p>The converter is now part of the main website. <a href="../#convert-save">Open the save converter</a>.</p></body></html>\n', encoding='utf-8')

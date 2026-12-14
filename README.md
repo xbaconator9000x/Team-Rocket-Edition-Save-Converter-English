@@ -1,6 +1,6 @@
 <h1 align="center">Pokémon Team Rocket Edition</h1>
 <p align="center"><strong>Save Converter & English Localisation Fixes</strong></p>
-<p align="center"><a href="https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/"><strong>Visit the Team Rocket website</strong></a> &nbsp;|&nbsp; <a href="https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#convert-save">Save converter</a> &nbsp;|&nbsp; <a href="https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation">Localisation fixes</a> &nbsp;|&nbsp; <a href="https://github.com/xbaconator9000x/Team-Rocket-Edition-Save-Converter-English/issues">Bug reports</a></p>
+<p align="center"><a href="https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/"><strong>Visit the Team Rocket website</strong></a> &nbsp;|&nbsp; <a href="https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#convert-save">Save converter</a> &nbsp;|&nbsp; <a href="https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation">Localisation fixes</a> &nbsp;|&nbsp; <a href="https://tally.so/r/X5e1qg">Bug reports</a></p>
 
 ---
 
@@ -89,9 +89,9 @@ If the code or data has moved, some fixes may be skipped. Check the report to se
 
 ## Testing and bug reports
 
-If you find a bug, please let me know! Include the game versions, emulator and what happened. Screenshots and the converter or patcher report would be helpful. Please don't post ROMs, saves or personal information in public issues.
+If you find a bug, please let me know! Include the game versions, emulator and what happened. Screenshots, videos and the converter or patcher report are helpful. No personal information is required. Please don't upload ROMs, patches or save files.
 
-[Report a bug](https://github.com/xbaconator9000x/Team-Rocket-Edition-Save-Converter-English/issues).
+**[Submit a bug report](https://tally.so/r/X5e1qg)** · [GitHub issues](https://github.com/xbaconator9000x/Team-Rocket-Edition-Save-Converter-English/issues)
 
 ## Credits
 

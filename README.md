@@ -83,6 +83,8 @@ If the code or data has moved, some fixes may be skipped. Check the report to se
 
 ## Changelog
 
+- **Additional progression fixes:** Choose the English v1.0 → Unofficial TRE v3.0.6 conversion profile to carry over completed Unown encounters, the spectral Pokémon egg and the eighth Johto badge. Other profiles retain their previous mappings. The additional fixes are not yet verified against v1.5 or v3.0.4/3.0.5.
+
 - **Save converter v3 update:** Fixed an issue where players who had unlocked the Rocket Base training room could lose access after converting their save. Giovanni's pending and completed cutscenes are handled separately. Earlier Kanto progression states still need further mapping.
 
 - **Save converter v3:** English v1.0 Johto support, supported `.svs` extraction, extra caught-area and fossil Dex mappings, explicit seen-only boss omissions and the restored branded background-worker interface.

@@ -20,6 +20,8 @@ with zipfile.ZipFile(io.BytesIO(archive)) as z:
 for name, h in M['published_files'].items(): verify((OUT/name).read_bytes(), h, name)
 from apply_training_room_fix import apply_training_room_fix
 apply_training_room_fix(OUT)
+from progression_v306 import apply_progression_fix
+apply_progression_fix(OUT)
 with zipfile.ZipFile(OUT/'downloads/Rocket_Save_Patcher.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
     for name in ('TRE_Save_Converter_v3.html','TRE_Save_Converter_v3_Patch_Notes.txt'):
         z.write(OUT/'downloads'/name, name)
@@ -192,7 +194,7 @@ html, n = re.subn(r'<section class="window" id="report">.*?</section>', lambda _
 assert n == 1 and bug_form in html, 'Bug report form link missing'
 
 # Surface the training-room correction and its deliberately limited scope.
-html, n = re.subn(r'(<section class="window" id="changelog">.*?<div class="body">)', lambda m: m[0] + '<p><strong>Save converter v3 update:</strong> Fixed an issue where players who had unlocked the Rocket Base training room could lose access after conversion. Earlier Kanto progression states still need further mapping.</p>', html, count=1, flags=re.S)
+html, n = re.subn(r'(<section class="window" id="changelog">.*?<div class="body">)', lambda m: m[0] + '<p><strong>Save converter v3 update:</strong> Fixed an issue where players who had unlocked the Rocket Base training room could lose access after conversion. Earlier Kanto progression states still need further mapping.</p><p><strong>Additional progression fixes:</strong> Select the English v1.0 → Unofficial TRE v3.0.6 conversion profile to retain completed Unown encounters, the spectral Pokémon egg and the eighth Johto badge. These additional mappings are not yet verified for other source/target versions.</p>', html, count=1, flags=re.S)
 assert n == 1
 landing.write_text(html, encoding='utf-8')
 # Keep bookmarks to the old converter working without a second interface.

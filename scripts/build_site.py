@@ -18,6 +18,8 @@ with zipfile.ZipFile(io.BytesIO(archive)) as z:
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(z.read(name))
 for name, h in M['published_files'].items(): verify((OUT/name).read_bytes(), h, name)
+from apply_training_room_fix import apply_training_room_fix
+apply_training_room_fix(OUT)
 with zipfile.ZipFile(OUT/'downloads/Rocket_Save_Patcher.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
     for name in ('TRE_Save_Converter_v3.html','TRE_Save_Converter_v3_Patch_Notes.txt'):
         z.write(OUT/'downloads'/name, name)
@@ -189,6 +191,9 @@ bug_section = """<section class="window" id="report"><h2>Bug reports</h2><div cl
 html, n = re.subn(r'<section class="window" id="report">.*?</section>', lambda _:bug_section, html, count=1, flags=re.S)
 assert n == 1 and bug_form in html, 'Bug report form link missing'
 
+# Surface the training-room correction and its deliberately limited scope.
+html, n = re.subn(r'(<section class="window" id="changelog">.*?<div class="body">)', lambda m: m[0] + '<p><strong>Save converter v3 update:</strong> Fixed an issue where players who had unlocked the Rocket Base training room could lose access after conversion. Earlier Kanto progression states still need further mapping.</p>', html, count=1, flags=re.S)
+assert n == 1
 landing.write_text(html, encoding='utf-8')
 # Keep bookmarks to the old converter working without a second interface.
 legacy.write_text('<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=../#convert-save"><title>Team Rocket Edition Save Converter</title><link rel="canonical" href="../"></head><body><p>The converter is now part of the main website. <a href="../#convert-save">Open the save converter</a>.</p></body></html>\n', encoding='utf-8')

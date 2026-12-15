@@ -83,6 +83,8 @@ If the code or data has moved, some fixes may be skipped. Check the report to se
 
 ## Changelog
 
+- **Save converter v3 update:** Fixed an issue where players who had unlocked the Rocket Base training room could lose access after converting their save. Giovanni's pending and completed cutscenes are handled separately. Earlier Kanto progression states still need further mapping.
+
 - **Save converter v3:** English v1.0 Johto support, supported `.svs` extraction, extra caught-area and fossil Dex mappings, explicit seen-only boss omissions and the restored branded background-worker interface.
 - **Save converter v2 / RC2:** Offline loader fix, readable and JSON change reports, ability mapping and Nidoking X correction, first-load tile/elevator fixes, map and warp alignment.
 - **Localisation v2.1:** Guarded 3.06 ability renderer and badge-count ports, alongside applicable earlier 3.06 fixes. Exact 3.06 BPS and browser patcher are now provided separately.

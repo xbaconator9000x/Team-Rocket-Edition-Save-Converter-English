@@ -45,7 +45,7 @@ Select your original 128 KiB `.sav` (mGBA's optional 16-byte RTC data is support
 
 This converter is still experimental. I haven't tested a full playthrough with a converted save. Back up your original and check your progress in-game. PC mail and some expanded structures aren't migrated; attached mail and certain unsupported Pokémon fields stop conversion. Daycare is excluded. Unknown species, items, caught locations or active Pokédex entries can stop conversion rather than silently discarding them. Two specific seen-only boss entries are an exception and explicitly reported. Target fields without an older equivalent use fresh-save defaults. Temporary local map changes may reset on first load.
 
-An unmapped caught-location error means the converter couldn't match that location to the newer game. It doesn't necessarily mean your save is corrupt.
+The caught-location audit now covers all 255 identified legacy area and special encounter values. Only unused/invalid section 179 remains rejected. When the older game recorded one broad label for multiple maps, the converter uses a checked representative area and explains it in the report. See the [caught-location audit](docs/CAUGHT_LOCATION_AUDIT.md). An unmapped error does not necessarily mean the save is corrupt.
 
 [Full patch notes and ability table changes](site/downloads/TRE_Save_Converter_v3_Patch_Notes.txt) · [Offline converter ZIP](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/downloads/Rocket_Save_Patcher.zip) · [Standalone HTML](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/downloads/TRE_Save_Converter_v3.html).
 
@@ -82,6 +82,8 @@ You can select individual fixes or click All in the website patcher. It checks e
 If the code or data has moved, some fixes may be skipped. Check the report to see what was applied. I'd recommend the BPS patch above for the matching v3.0.6 ROM.
 
 ## Changelog
+
+- **Caught-location audit:** Added 33 area/encounter mappings, covering all 238 section IDs present in the v1.0 map headers, plus legacy labels and native encounter markers (special eggs, trades and fateful encounters). Tested every supported value in all four conversion profiles. Only invalid/unused ID 179 remains rejected. Full v1.5 and v3.0.5 label tables were not rechecked.
 
 - **Additional progression fixes:** Choose the English v1.0 → Unofficial TRE v3.0.6 conversion profile to carry over completed Unown encounters, the spectral Pokémon egg and the eighth Johto badge. Other profiles retain their previous mappings. The additional fixes are not yet verified against v1.5 or v3.0.4/3.0.5.
 

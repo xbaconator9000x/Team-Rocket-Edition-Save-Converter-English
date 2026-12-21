@@ -9,13 +9,14 @@ from pathlib import Path
 import struct
 
 ROOT = Path(__file__).resolve().parent
-REVISION = 'v3-species-form-audit'
-VERSION = '2026-12-21-v3-species-form-audit'
+REVISION = 'v3-species-form-audit-r2'
+VERSION = '2026-12-21-v3-species-form-audit-r2'
 NOTE = (
-    'Species/form audit: Aerodactyl-P (1304 → 1657), 260 additional previously '
+    'Species/form audit: Aerodactyl-P (1304 → 1657), 262 additional previously '
     'unmapped species/form IDs and 10 corrected mappings. Original/target native '
     'form lists, types, stats, names, and palette comparisons were used. '
-    '18 unresolved IDs still stop conversion rather than substitute a different form. '
+    '16 unresolved IDs still stop conversion rather than substitute a different form. '
+    'The final Unown (1124 → 1050) is an exact icon match; duplicate Kabutops-P (1307 → 141) adopts ordinary Kabutops gender rules. '
     'Check the conversion report for ability or mechanical changes in the newer game.'
 )
 def sha(data):
@@ -51,6 +52,8 @@ def annotate_species(report, er, sr):
         rule = data['mappings'].get(str(row['source_species']))
         if rule:
             row['species_form_resolution'] = rule['method']
+            if rule.get('warning'):
+                row['species_form_warning'] = rule['warning']
         row['target_species_name'] = text_name(
             sr[0x96cc18+row['target_species']*168+44:0x96cc18+row['target_species']*168+57])
 
@@ -133,10 +136,10 @@ from ability_state import encrypt,decrypt
 from pokedex_state import SOURCE_SEEN,SOURCE_CAUGHT,TARGET_SEEN,TARGET_CAUGHT
 er=Path('english.reference').read_bytes();sr=Path('spanish.reference').read_bytes()
 mapping=species_mapping(er,sr);data=json.loads(Path('species_form_mappings.json').read_text())
-assert len(mapping)==1377 and set(range(1,1395))-set(mapping)=={int(i) for i in data['remaining']}
+assert len(mapping)==1379 and set(range(1,1395))-set(mapping)=={int(i) for i in data['remaining']}
 assert mapping[1304]==1657 and mapping[911]==1561 and mapping[950]==1600
 assert mapping[1306]==1660 and mapping[913]==1563 and mapping[919]==1569
-assert 1307 not in mapping and 1083 not in mapping
+assert mapping[1124]==1050 and mapping[1307]==141 and 1083 not in mapping
 for old in data['remaining']:
     old=int(old); record=bytearray(80); plain=bytearray(48)
     struct.pack_into('<H',plain,0,old)
@@ -171,7 +174,7 @@ migrate_split_dex(r,er,sr,src,dst)
 for off in [TARGET_SEEN,TARGET_CAUGHT]:assert dst[off+1032//8] & (1<<(1032%8))
 assert len(r['pokedex']['owned_split_form_entries'])==1
 assert r['pokedex']['seen']==r['pokedex']['caught']==2
-print('PASS: 1376 species x 24 encrypted record orders; Aerodactyl-P ability and split Dex entry; unresolved IDs rejected')
+print('PASS: 1378 species x 24 encrypted record orders; Aerodactyl-P ability and split Dex entry; unresolved IDs rejected')
 '''
         subprocess.run([sys.executable,'-c',code],cwd=tmp,check=True)
 
@@ -193,9 +196,11 @@ def apply_species_form_fix(out):
     old_line=" (r.pokedex?.omitted_seen_only||[]).forEach(entry=>skip('Pokédex','Old seen-only entry '+entry.source_national+' — '+entry.reason));"
     new_line=" (r.pokedex?.owned_split_form_entries||[]).forEach(entry=>change('Pokédex','Owned form '+entry.target_species+' — transferred the old Pokédex status to its new separate entry '+entry.target_national+'.'));\n"+old_line
     report=out/'save-converter/report.mjs'
-    report.write_text(replace_once(report.read_text(),old_line,new_line))
+    species_marker="  const nick=readableName(mon.nickname),label=mon.location+': '+(nick&&nick!==species?nick+' ('+species+')':species);"
+    species_review=species_marker+"\n  if(mon.species_form_warning)review.push(label+' — '+mon.species_form_warning);"
+    report.write_text(replace_once(replace_once(report.read_text(),old_line,new_line),species_marker,species_review))
     offline=out/'downloads/TRE_Save_Converter_v3.html';page=offline.read_text()
-    page=replace_once(page,old_line,new_line)
+    page=replace_once(replace_once(page,old_line,new_line),species_marker,species_review)
     match=re.search(r'"engine":"([A-Za-z0-9+/=]+)"',page)
     assert match and gzip.decompress(base64.b64decode(match[1]))==old
     page=page[:match.start(1)]+base64.b64encode(gzip.compress(new,compresslevel=9,mtime=0)).decode()+page[match.end(1):]

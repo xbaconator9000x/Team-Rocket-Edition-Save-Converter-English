@@ -127,4 +127,4 @@ The converter is integrated directly into the main website using the same underl
 
 ### Species and alternate form audit
 
-Aerodactyl-P (legacy ID 1304 → 1657), 260 additional previously unmapped IDs, and 10 corrected mappings are now supported. The converter resolves 1,376 of 1,394 allocated legacy species/form IDs. The remaining 18 are deliberately rejected rather than silently replacing or losing a form. See [the species/form audit](docs/SPECIES_FORM_AUDIT.md) for coverage, test results and known limitations.
+Aerodactyl-P (legacy ID 1304 → 1657), 262 additional previously unmapped IDs, and 10 corrected mappings are now supported. The converter resolves 1,378 of 1,394 allocated legacy species/form IDs. The remaining 16 are deliberately rejected rather than silently replacing or losing a form. The final Unown form is now matched exactly, and legacy Kabutops-P maps to ordinary Kabutops (identical art, stats and abilities; the target uses its normal gender ratio). See [the species/form audit](docs/SPECIES_FORM_AUDIT.md) for coverage, test results and known limitations.

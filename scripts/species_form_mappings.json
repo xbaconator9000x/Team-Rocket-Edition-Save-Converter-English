@@ -326,6 +326,10 @@
       "to": 1049,
       "method": "matching Unown native form-list ordinal"
     },
+    "1124": {
+      "to": 1050,
+      "method": "Exact 1024-byte menu icon match in 3.04, 3.05 and 3.06; same Unown National Dex number; target record exists despite omission from native form list"
+    },
     "1125": {
       "to": 1051,
       "method": "native form-list ordinal (same length)"
@@ -942,6 +946,11 @@
       "to": 1660,
       "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
     },
+    "1307": {
+      "to": 141,
+      "method": "Verified legacy duplicate Kabutops record: identical source base-form sprite, palette, stats/types/abilities, same 1024-byte icon in all target versions; target uses ordinary Kabutops and its normal gender ratio",
+      "warning": "Legacy Kabutops-P has no separate target record. It uses ordinary Kabutops with the same appearance, stats, types and abilities; the old genderless setting and P label do not carry over."
+    },
     "1309": {
       "to": 1661,
       "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
@@ -1103,8 +1112,6 @@
     "1093": "Pikachu",
     "1094": "Pikachu",
     "1095": "Pikachu",
-    "1096": "Pikachu",
-    "1124": "Unown",
-    "1307": "Kabutops[ae]P"
+    "1096": "Pikachu"
   }
 }

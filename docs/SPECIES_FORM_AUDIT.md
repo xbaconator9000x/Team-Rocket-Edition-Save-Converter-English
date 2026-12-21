@@ -10,8 +10,8 @@ skeletal form and maps to target 1561. Neither maps to ordinary Aerodactyl.
 
 ## Coverage
 The legacy name matcher resolved 1,115 of 1,394 nonempty source records.
-The supplement resolves 1,376: 261 new mappings and 10 corrections to
-existing mappings (271 overrides total). These are allocated species
+The supplement resolves 1,378: 263 new mappings and 10 corrections to
+existing mappings (273 overrides total). These are allocated species
 records, not a claim that all are legitimately catchable. The exact
 audited mappings and decision method are in
 [`species_form_mappings.json`](../scripts/species_form_mappings.json).
@@ -45,29 +45,59 @@ ability IDs match in all three full target ROMs.
   status. This explicitly handles Aerodactyl-P 1304 → 1657, Dex 1033.
   The old shared flag cannot distinguish which form originally set it.
 
+## Follow-up audit of the 18 previously unresolved records
+
+Compared both frames (1,024 bytes) of every old menu icon using the source
+pointer table at 0xC72408 and target SpeciesInfo+104. The same two matches
+were verified in 3.04, 3.05 and 3.06:
+
+- **1124 → 1050 (Unown):** unique full icon match among 1,697 target IDs,
+  same National Dex entry 201. The target species record is populated
+  even though the target native Unown array omits this form. The old and
+  new stats/abilities differ under the target game's balance rules.
+- **1307 → 141 (Kabutops):** legacy non-skeletal Kabutops-P is a duplicate
+  of the old ordinary Kabutops art. The old 1307/141 compressed picture
+  tables at 0x54898C decompress to identical 2,048-byte pictures, their
+  0x54D264 palettes are identical and the first frame from 0x561518
+  is identical. Both old records have the same six stats, types, growth
+  rate, National Dex and three ability IDs; the target ordinary Kabutops
+  also matches those stats, types and abilities, and the full menu icon.
+  The old duplicate has a genderless ratio and different base EXP yield;
+  ordinary Kabutops uses the normal target gender ratio. The separate P
+  species label cannot be retained. The report flags this explicitly.
+  This is an audited alias, not the skeletal form 950 → 1600.
+
+The other 16 have no full or silhouette-exact menu icon match to a target
+form of the same species. The fourteen old Pikachu IDs have distinct
+costume assets but no matching target costume records (the old slots are
+empty). The 1096 icon matches an unrelated placeholder boss record, not
+a valid Pikachu target. The Dialga-P/Palkia-P stats, abilities and icons
+do not match the normal or Origin forms; their distinct records were not
+found. The target species array ends at 1698 (empty terminator) in all
+three inspected versions. No evidence establishes the 16 as obtainable
+in normal play; absence of a match is not proof that they were unused.
+
 ## Still unsupported
-18 source IDs intentionally stop conversion and report the ID, without
+16 source IDs intentionally stop conversion and report the ID, without
 discarding any Pokémon or replacing a form with its base form:
 
 | IDs | Notes |
 |---|---|
 | 1043, 1044 | Dialga-P / Palkia-P; no independently verified corresponding target custom forms. |
 | 1083–1096 | Old Pikachu costumes; corresponding target form slots are empty and the target native form list is different. |
-| 1124 | Final legacy Unown form; target has an extra same-name record but the native target Unown form list omits it, so exact identity has not been confirmed. |
-| 1307 | Non-skeletal Kabutops-P; ordinary Kabutops shares its stats, but no matching target custom form is verified. |
 
 No player is instructed to release an unsupported Pokémon. Save conversion
 remains fail-closed if a matching form is unavailable.
 
 ## Validation
-The build tests all 1,376 mapped nonzero species across 24 encrypted record
+The build tests all 1,378 mapped nonzero species across 24 encrypted record
 orders. It checks the destination species ID and Pokémon checksum, IV and
-experience preservation, refusal of all 18 unresolved IDs, and Aerodactyl-P
+experience preservation, refusal of all 16 unresolved IDs, and Aerodactyl-P
 ability and split Dex behavior. Existing caught-location and progression
 tests still run. Both browser and offline HTML use the same engine bytes.
 
 A private full-save test used synthetic rosters in four batches covering
-all 1,376 mapped IDs, plus six custom party Pokémon, for each of the four
+all 1,378 mapped IDs, plus six custom party Pokémon, for each of the four
 browser conversion profiles. All 16 conversions passed, preserving
 the exact expected party and PC IDs and validating all occupied Pokémon
 checksums and all 28 output sections. The source save and ROM files are

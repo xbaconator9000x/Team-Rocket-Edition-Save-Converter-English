@@ -1,0 +1,75 @@
+# Species and form coverage audit
+
+## Reported regression
+The player reported `Unmapped species 1304` for Aerodactyl-P. The old
+11-byte species name is truncated; the newer game spells it out. The
+source species 1304 has base stats 80/145/105/140/60/85, Rock/Dragon
+and ability 26 (Levitate). Target species **1657** is Aerodactyl-P with
+the same stats/type and ability 26 in slot 0. Species 911 is a different,
+skeletal form and maps to target 1561. Neither maps to ordinary Aerodactyl.
+
+## Coverage
+The legacy name matcher resolved 1,115 of 1,394 nonempty source records.
+The supplement resolves 1,376: 261 new mappings and 10 corrections to
+existing mappings (271 overrides total). These are allocated species
+records, not a claim that all are legitimately catchable. The exact
+audited mappings and decision method are in
+[`species_form_mappings.json`](../scripts/species_form_mappings.json).
+Source and destination reference table hashes are checked before use.
+
+The inspection covered the full original English v1.0 Johto ROM, the
+v1.5-derived sparse reference, unofficial English 3.04, Spanish 3.05 and
+unofficial English 3.06 Convention Fixes 2.1. Source names (1,393/1,395
+including zero) and all 1,395 source species data records matched the
+sparse reference at relocated offsets. Two source Paradox names are
+translated differently. All 1,698 target National Dex slots match between
+3.04, 3.05 and 3.06 (including empty slots); data, stats, abilities and
+translation can differ by release. Aerodactyl-P's ID, stats and three
+ability IDs match in all three full target ROMs.
+
+- Source native form-list sequences at 0x6105FC through the end of the
+  list near 0x610A90 and target native lists near 0x9EEB00–0x9EF600 were
+  compared by base identity and ordinal. Several expanded target lists
+  keep their old form sequence as a prefix. The table records ordinal
+  decisions and does not claim independent visual approval of every
+  cosmetic variant.
+- Distinct named custom forms were checked against the target records
+  in their corresponding custom-species sequences, including names,
+  base stats, types, abilities and available palette comparisons.
+- Additional truncated/Spanish aliases and regional forms were matched
+  by explicit identities rather than copying source IDs.
+- Some species and ability data change between game releases; the
+  converter still uses the pinned 3.04 data for its calculations.
+- The source shared Dex flag is preserved, and an owned non-egg form
+  that has a separate target Dex entry receives that old seen/caught
+  status. This explicitly handles Aerodactyl-P 1304 → 1657, Dex 1033.
+  The old shared flag cannot distinguish which form originally set it.
+
+## Still unsupported
+18 source IDs intentionally stop conversion and report the ID, without
+discarding any Pokémon or replacing a form with its base form:
+
+| IDs | Notes |
+|---|---|
+| 1043, 1044 | Dialga-P / Palkia-P; no independently verified corresponding target custom forms. |
+| 1083–1096 | Old Pikachu costumes; corresponding target form slots are empty and the target native form list is different. |
+| 1124 | Final legacy Unown form; target has an extra same-name record but the native target Unown form list omits it, so exact identity has not been confirmed. |
+| 1307 | Non-skeletal Kabutops-P; ordinary Kabutops shares its stats, but no matching target custom form is verified. |
+
+No player is instructed to release an unsupported Pokémon. Save conversion
+remains fail-closed if a matching form is unavailable.
+
+## Validation
+The build tests all 1,376 mapped nonzero species across 24 encrypted record
+orders. It checks the destination species ID and Pokémon checksum, IV and
+experience preservation, refusal of all 18 unresolved IDs, and Aerodactyl-P
+ability and split Dex behavior. Existing caught-location and progression
+tests still run. Both browser and offline HTML use the same engine bytes.
+
+A private full-save test used synthetic rosters in four batches covering
+all 1,376 mapped IDs, plus six custom party Pokémon, for each of the four
+browser conversion profiles. All 16 conversions passed, preserving
+the exact expected party and PC IDs and validating all occupied Pokémon
+checksums and all 28 output sections. The source save and ROM files are
+not published. An actual emulator playthrough and every in-game encounter
+and cosmetic rendering have not been tested.

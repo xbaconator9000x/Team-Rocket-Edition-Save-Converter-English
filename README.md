@@ -123,3 +123,8 @@ Pokémon and related trademarks belong to their respective owners, including Nin
 The converter is integrated directly into the main website using the same underlying conversion engine. The original standalone offline download remains available. The legacy browser converter URL redirects to the integrated controls. Large runtime and standalone assets are stored in verified archive parts and assembled for GitHub Pages. See [build and release verification](docs/BUILD.md). No complete GBA ROM or personal save is committed. The converter's engine package contains sparse reference metadata and a fresh target save template, not complete playable reference ROMs or player saves.
 
 </details>
+
+
+### Species and alternate form audit
+
+Aerodactyl-P (legacy ID 1304 → 1657), 260 additional previously unmapped IDs, and 10 corrected mappings are now supported. The converter resolves 1,376 of 1,394 allocated legacy species/form IDs. The remaining 18 are deliberately rejected rather than silently replacing or losing a form. See [the species/form audit](docs/SPECIES_FORM_AUDIT.md) for coverage, test results and known limitations.

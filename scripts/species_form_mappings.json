@@ -1,0 +1,1110 @@
+{
+  "source_sha256": "3b571a45f431c3948c29d37cb33c2f8367fee4df7167a2ab90812da87ebb6c32",
+  "target_sha256": "80cf75b6fd7256a54ae480c4c3a300f814a9e2c28e727e2dd99dee11de70b264",
+  "mappings": {
+    "662": {
+      "to": 662,
+      "method": "same species slot; translated name"
+    },
+    "740": {
+      "to": 740,
+      "method": "same species slot; truncated name"
+    },
+    "904": {
+      "to": 1554,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "905": {
+      "to": 1555,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "911": {
+      "to": 1561,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "913": {
+      "to": 1563,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "914": {
+      "to": 1564,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "915": {
+      "to": 1565,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "917": {
+      "to": 1567,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "918": {
+      "to": 1568,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "919": {
+      "to": 1569,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "920": {
+      "to": 1570,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "921": {
+      "to": 1571,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "922": {
+      "to": 1572,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "923": {
+      "to": 1573,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "924": {
+      "to": 1574,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "925": {
+      "to": 1575,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "927": {
+      "to": 1577,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "928": {
+      "to": 1578,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "936": {
+      "to": 1586,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "939": {
+      "to": 1589,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "941": {
+      "to": 1591,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "944": {
+      "to": 1594,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "947": {
+      "to": 1597,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "950": {
+      "to": 1600,
+      "method": "custom-form sequence; name, design stats/types or documented balance changes"
+    },
+    "951": {
+      "to": 1373,
+      "method": "single source Dudunsparce record; target default two-segment form"
+    },
+    "953": {
+      "to": 1602,
+      "method": "custom-form sequence; renamed entries verified by design signatures"
+    },
+    "954": {
+      "to": 1603,
+      "method": "custom-form sequence; renamed entries verified by design signatures"
+    },
+    "973": {
+      "to": 1622,
+      "method": "custom-form sequence; renamed entries verified by design signatures"
+    },
+    "974": {
+      "to": 1623,
+      "method": "custom-form sequence; renamed entries verified by design signatures"
+    },
+    "976": {
+      "to": 1625,
+      "method": "custom-form sequence; renamed entries verified by design signatures"
+    },
+    "980": {
+      "to": 909,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "986": {
+      "to": 915,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1007": {
+      "to": 936,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1022": {
+      "to": 951,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1036": {
+      "to": 1635,
+      "method": "custom-form sequence; name and design stats/types or documented balance changes"
+    },
+    "1042": {
+      "to": 1641,
+      "method": "custom-form sequence; name and design stats/types or documented balance changes"
+    },
+    "1046": {
+      "to": 956,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1047": {
+      "to": 957,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1050": {
+      "to": 960,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1051": {
+      "to": 961,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1057": {
+      "to": 967,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1058": {
+      "to": 968,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1059": {
+      "to": 969,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1060": {
+      "to": 970,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1061": {
+      "to": 971,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1063": {
+      "to": 973,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1065": {
+      "to": 975,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1066": {
+      "to": 976,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1067": {
+      "to": 977,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1077": {
+      "to": 987,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1078": {
+      "to": 988,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1079": {
+      "to": 989,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1080": {
+      "to": 990,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1097": {
+      "to": 1023,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1098": {
+      "to": 1024,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1099": {
+      "to": 1025,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1100": {
+      "to": 1026,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1101": {
+      "to": 1027,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1102": {
+      "to": 1028,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1103": {
+      "to": 1029,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1104": {
+      "to": 1030,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1105": {
+      "to": 1031,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1106": {
+      "to": 1032,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1107": {
+      "to": 1033,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1108": {
+      "to": 1034,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1109": {
+      "to": 1035,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1110": {
+      "to": 1036,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1111": {
+      "to": 1037,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1112": {
+      "to": 1038,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1113": {
+      "to": 1039,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1114": {
+      "to": 1040,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1115": {
+      "to": 1041,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1116": {
+      "to": 1042,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1117": {
+      "to": 1043,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1118": {
+      "to": 1044,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1119": {
+      "to": 1045,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1120": {
+      "to": 1046,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1121": {
+      "to": 1047,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1122": {
+      "to": 1048,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1123": {
+      "to": 1049,
+      "method": "matching Unown native form-list ordinal"
+    },
+    "1125": {
+      "to": 1051,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1126": {
+      "to": 1052,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1127": {
+      "to": 1053,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1129": {
+      "to": 1055,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1130": {
+      "to": 1056,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1131": {
+      "to": 1057,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1132": {
+      "to": 1058,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1135": {
+      "to": 1061,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1136": {
+      "to": 1062,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1137": {
+      "to": 1063,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1138": {
+      "to": 1064,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1139": {
+      "to": 1065,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1140": {
+      "to": 1066,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1141": {
+      "to": 1067,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1142": {
+      "to": 1068,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1143": {
+      "to": 1071,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1144": {
+      "to": 1072,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1145": {
+      "to": 1073,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1146": {
+      "to": 1074,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1147": {
+      "to": 1075,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1148": {
+      "to": 1076,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1149": {
+      "to": 1077,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1150": {
+      "to": 1078,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1151": {
+      "to": 1079,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1152": {
+      "to": 1080,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1153": {
+      "to": 1081,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1154": {
+      "to": 1082,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1155": {
+      "to": 1083,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1156": {
+      "to": 1084,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1157": {
+      "to": 1085,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1158": {
+      "to": 1086,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1159": {
+      "to": 1087,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1160": {
+      "to": 1088,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1161": {
+      "to": 1089,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1162": {
+      "to": 1090,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1163": {
+      "to": 1092,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1164": {
+      "to": 1093,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1165": {
+      "to": 1094,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1166": {
+      "to": 1095,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1167": {
+      "to": 1096,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1168": {
+      "to": 1097,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1169": {
+      "to": 1098,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1170": {
+      "to": 1099,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1176": {
+      "to": 1106,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1178": {
+      "to": 1108,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1179": {
+      "to": 1109,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1180": {
+      "to": 1110,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1181": {
+      "to": 1111,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1182": {
+      "to": 1112,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1184": {
+      "to": 1114,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1185": {
+      "to": 1115,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1186": {
+      "to": 1116,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1187": {
+      "to": 1117,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1188": {
+      "to": 1118,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1189": {
+      "to": 1119,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1190": {
+      "to": 1120,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1191": {
+      "to": 1121,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1192": {
+      "to": 1122,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1193": {
+      "to": 1123,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1194": {
+      "to": 1124,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1195": {
+      "to": 1125,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1196": {
+      "to": 1126,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1197": {
+      "to": 1127,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1198": {
+      "to": 1128,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1199": {
+      "to": 1129,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1200": {
+      "to": 1130,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1201": {
+      "to": 1131,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1202": {
+      "to": 1132,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1203": {
+      "to": 1133,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1204": {
+      "to": 1134,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1205": {
+      "to": 1135,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1206": {
+      "to": 1136,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1207": {
+      "to": 1137,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1208": {
+      "to": 1138,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1209": {
+      "to": 1139,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1210": {
+      "to": 1140,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1212": {
+      "to": 1142,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1213": {
+      "to": 1143,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1214": {
+      "to": 1144,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1215": {
+      "to": 1145,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1216": {
+      "to": 1146,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1217": {
+      "to": 1147,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1218": {
+      "to": 1148,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1219": {
+      "to": 1149,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1220": {
+      "to": 1150,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1221": {
+      "to": 1151,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1222": {
+      "to": 1152,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1223": {
+      "to": 1153,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1224": {
+      "to": 1154,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1225": {
+      "to": 1155,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1226": {
+      "to": 1156,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1230": {
+      "to": 1160,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1231": {
+      "to": 1161,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1232": {
+      "to": 1162,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1233": {
+      "to": 1163,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1234": {
+      "to": 1164,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1235": {
+      "to": 1165,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1236": {
+      "to": 1166,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1239": {
+      "to": 1169,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1240": {
+      "to": 1170,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1241": {
+      "to": 1171,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1242": {
+      "to": 1172,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1243": {
+      "to": 1173,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1244": {
+      "to": 1174,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1245": {
+      "to": 1175,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1246": {
+      "to": 1176,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1247": {
+      "to": 1177,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1248": {
+      "to": 1178,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1249": {
+      "to": 1179,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1250": {
+      "to": 1180,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1251": {
+      "to": 1181,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1252": {
+      "to": 1182,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1253": {
+      "to": 1183,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1254": {
+      "to": 1184,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1255": {
+      "to": 1185,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1256": {
+      "to": 1186,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1257": {
+      "to": 1187,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1258": {
+      "to": 1188,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1259": {
+      "to": 1189,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1260": {
+      "to": 1190,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1261": {
+      "to": 1191,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1262": {
+      "to": 1192,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1263": {
+      "to": 1193,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1264": {
+      "to": 1194,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1265": {
+      "to": 1195,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1266": {
+      "to": 1196,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1267": {
+      "to": 1197,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1268": {
+      "to": 1198,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1269": {
+      "to": 1199,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1270": {
+      "to": 1200,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1271": {
+      "to": 1201,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1272": {
+      "to": 1202,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1273": {
+      "to": 1203,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1274": {
+      "to": 1204,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1275": {
+      "to": 1205,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1276": {
+      "to": 1206,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1280": {
+      "to": 1210,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1281": {
+      "to": 1211,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1282": {
+      "to": 1212,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1283": {
+      "to": 1213,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1284": {
+      "to": 1214,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1285": {
+      "to": 1215,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1286": {
+      "to": 1216,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1287": {
+      "to": 1217,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1288": {
+      "to": 1218,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1289": {
+      "to": 1219,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1290": {
+      "to": 1220,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1291": {
+      "to": 1221,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1292": {
+      "to": 1222,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1293": {
+      "to": 1223,
+      "method": "native form-list ordinal (expanded target list)"
+    },
+    "1296": {
+      "to": 1226,
+      "method": "native form-list ordinal (same length)"
+    },
+    "1300": {
+      "to": 1230,
+      "method": "matching Water/Fighting Urshifu form and palette"
+    },
+    "1304": {
+      "to": 1657,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1306": {
+      "to": 1660,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1309": {
+      "to": 1661,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1312": {
+      "to": 1000,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1315": {
+      "to": 998,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1319": {
+      "to": 1005,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1320": {
+      "to": 1006,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1323": {
+      "to": 1091,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1324": {
+      "to": 902,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1325": {
+      "to": 1234,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1326": {
+      "to": 995,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1327": {
+      "to": 996,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1328": {
+      "to": 999,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1338": {
+      "to": 1405,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1342": {
+      "to": 1402,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1343": {
+      "to": 1403,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1344": {
+      "to": 1404,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1353": {
+      "to": 1376,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1354": {
+      "to": 1377,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1355": {
+      "to": 1378,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1356": {
+      "to": 1379,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1357": {
+      "to": 1380,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1358": {
+      "to": 1381,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1359": {
+      "to": 1382,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1360": {
+      "to": 1383,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1361": {
+      "to": 1384,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1362": {
+      "to": 1385,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1363": {
+      "to": 1386,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1364": {
+      "to": 1387,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1369": {
+      "to": 1398,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1370": {
+      "to": 1399,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1373": {
+      "to": 1406,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1374": {
+      "to": 1407,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1375": {
+      "to": 1416,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1379": {
+      "to": 1431,
+      "method": "translated or truncated unique species name; default permanent form"
+    },
+    "1382": {
+      "to": 1352,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1388": {
+      "to": 1649,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    },
+    "1391": {
+      "to": 1652,
+      "method": "explicit distinct form; source/target name, base-stat/type/ability signatures and/or palette"
+    }
+  },
+  "remaining": {
+    "1043": "Dialga[ae]P",
+    "1044": "Palkia[ae]P",
+    "1083": "Pikachu",
+    "1084": "Pikachu",
+    "1085": "Pikachu",
+    "1086": "Pikachu",
+    "1087": "Pikachu",
+    "1088": "Pikachu",
+    "1089": "Pikachu",
+    "1090": "Pikachu",
+    "1091": "Pikachu",
+    "1092": "Pikachu",
+    "1093": "Pikachu",
+    "1094": "Pikachu",
+    "1095": "Pikachu",
+    "1096": "Pikachu",
+    "1124": "Unown",
+    "1307": "Kabutops[ae]P"
+  }
+}

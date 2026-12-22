@@ -1,6 +1,6 @@
 # Caught-location audit (December 2026)
 
-The converter now covers **255 of the 256 possible legacy caught-area byte values** (previously 222). All 238 area IDs found in the 1.0 map headers are covered, including the unnamed-area sentinel. Section 179 has no map header or valid name pointer in the full v1.0 ROM and remains a hard error, not a guessed location. No player save or ROM is in this commit.
+I've added 33 caught-location mappings. The converter now handles **255 of the 256 possible old caught-location values**, including all 238 section IDs found in the v1.0 map headers and the unnamed-area value. Section 179 has no map header or valid name in the v1.0 ROM, so the converter still stops if it encounters it rather than guessing. No player save or ROM is included here.
 
 ## Reference evidence and method
 

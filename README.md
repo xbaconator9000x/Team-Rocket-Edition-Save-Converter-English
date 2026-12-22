@@ -6,25 +6,27 @@
 
 I made this save converter for people who have been playing the official English release of Dragonsden's Team Rocket Edition and want to catch up with the newer Unofficial TRE releases without starting over. I've also made some localisation fixes for Unofficial TRE, the English translation by SwiftGreninja.
 
-## Downloads and patchers
+## Downloads
 
 | Tool | Compatible input | Output | Launch |
 | --- | --- | --- | --- |
 | **Save converter v3** | English v1.0 or v1.5 Johto battery save or supported `.svs` | v3.0.4-format `.sav`; tested in v3.0.4, v3.0.5 and v3.0.6 | [Browser converter](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#convert-save) |
 | **Localisation fixes v2.1** | Exact clean Unofficial TRE v3.0.6 (SwiftGreninja), CRC32 `9897DD8C` | Patched ROM, CRC32 `5900CAD8` | [Browser patcher](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation) / [BPS download](site/downloads/TRE_3.06_Convention_Fixes_v2.1.bps) |
-| **Original adaptive localisation patcher v2.1** | Checked 3.0.4 / 3.0.5 layouts and guarded 3.06-compatible fixes | Selected fixes, change report, BPS and undo BPS | [Website patcher](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation-patcher) / [Standalone HTML](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/localisation/TRE_Convention_Fixes_Patcher_v2.1.html) |
+| **Original adaptive localisation patcher v2.1** | v3.0.4 / v3.0.5 and compatible v3.0.6 fixes | Patched ROM, change report, BPS and undo BPS | [Website patcher](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/#localisation-patcher) / [Standalone HTML](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/localisation/TRE_Convention_Fixes_Patcher_v2.1.html) |
 
 Both tools run locally in your browser. You don't need the localisation patch to convert a save.
 
 ## Save converter v3
 
-I originally made this for v1.5 saves and have since added v1.0 support. It's been tested and works in v3.0.4, v3.0.5 and v3.0.6. I've also had reports of it working with Unofficial TRE v3.0.4. Some translation issues remain in the English game. I haven't tested it in v3.1.0.
+I originally made this for v1.5 saves and have since added v1.0 support. It's been tested and works in v3.0.4, v3.0.5 and v3.0.6. I've also had reports from players using Unofficial TRE v3.0.4. Some translation issues remain in the English game. I haven't tested it in v3.1.0.
 
 Saves from the official English v1.0 and v1.5 Johto releases aren't normally compatible with v3.0 onwards. The converter updates your old save to the newer format so you can keep your Pokémon, items and progress.
 
 ### What gets transferred?
 
-Your Pokémon (party and PC), items, money, badges, Pokédex, mapped story progress and location.
+- Pokémon in your party and PC (including supported custom forms)
+- Items, money, badges and Pokédex entries
+- Story progress and location (where I've been able to match the old and new game data)
 
 <details>
 <summary>Full list of transferred data</summary>
@@ -43,9 +45,11 @@ Your Pokémon (party and PC), items, money, badges, Pokédex, mapped story progr
 
 Select your original 128 KiB `.sav` (mGBA's optional 16-byte RTC data is supported) or a gzip-compressed VBA-family v10 `.svs`. The latter only recovers your last in-game save. Select the original game version if you know it. Other save state formats, ROMs and already-converted saves aren't supported.
 
-This converter is still experimental. I haven't tested a full playthrough with a converted save. Back up your original and check your progress in-game. PC mail and some expanded structures aren't migrated; attached mail and certain unsupported Pokémon fields stop conversion. Daycare is excluded. Unknown species, items, caught locations or active Pokédex entries can stop conversion rather than silently discarding them. Two specific seen-only boss entries are an exception and explicitly reported. Target fields without an older equivalent use fresh-save defaults. Temporary local map changes may reset on first load.
+I haven't tested a full playthrough with a converted save, so please keep a backup and check your progress in-game. Daycare and PC mail aren't transferred. Some other save data isn't supported yet. If a Pokémon is holding mail, or the converter comes across an unknown species, item, caught location or active Pokédex entry, it may stop rather than lose that data. Two old seen-only boss entries are skipped and listed in the report. New save fields use the game's default values, and some temporary map changes may reset when you first load the save.
 
-The caught-location audit now covers all 255 identified legacy area and special encounter values. Only unused/invalid section 179 remains rejected. When the older game recorded one broad label for multiple maps, the converter uses a checked representative area and explains it in the report. See the [caught-location audit](docs/CAUGHT_LOCATION_AUDIT.md). An unmapped error does not necessarily mean the save is corrupt.
+I've checked the caught-location IDs and species forms across the older and newer releases. The converter now supports 255 caught-location values and 1,378 of the 1,394 old species IDs. There are still 16 forms I couldn't find an equivalent for. Rather than replace them with the wrong Pokémon, the converter stops and reports the ID. An unmapped error doesn't necessarily mean your save is corrupt. Please report it rather than release the Pokémon.
+
+If the old game used one caught-location name for several maps, the converter uses a checked match and notes it in the report. See the [caught-location audit](docs/CAUGHT_LOCATION_AUDIT.md) and [species/form audit](docs/SPECIES_FORM_AUDIT.md) for the full lists and testing.
 
 [Full patch notes and ability table changes](site/downloads/TRE_Save_Converter_v3_Patch_Notes.txt) · [Offline converter ZIP](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/downloads/Rocket_Save_Patcher.zip) · [Standalone HTML](https://xbaconator9000x.github.io/Team-Rocket-Edition-Save-Converter-English/downloads/TRE_Save_Converter_v3.html).
 
@@ -83,15 +87,35 @@ If the code or data has moved, some fixes may be skipped. Check the report to se
 
 ## Changelog
 
-- **Caught-location audit:** Added 33 area/encounter mappings, covering all 238 section IDs present in the v1.0 map headers, plus legacy labels and native encounter markers (special eggs, trades and fateful encounters). Tested every supported value in all four conversion profiles. Only invalid/unused ID 179 remains rejected. Full v1.5 and v3.0.5 label tables were not rechecked.
+### Save converter v3 (latest fixes)
 
-- **Additional progression fixes:** Choose the English v1.0 → Unofficial TRE v3.0.6 conversion profile to carry over completed Unown encounters, the spectral Pokémon egg and the eighth Johto badge. Other profiles retain their previous mappings. The additional fixes are not yet verified against v1.5 or v3.0.4/3.0.5.
+- Added support for Aerodactyl-P and 262 other previously unmapped species IDs, and corrected 10 existing species mappings.
+- Added the missing Unown form. The old non-skeletal Kabutops-P now converts to regular Kabutops (same artwork, stats and abilities, but the new game's normal gender ratio applies).
+- Added 33 caught-location mappings, including special eggs, trades and fateful encounters. All 255 supported caught-location values and all 1,378 supported species passed automated conversion tests. Section 179 is unused/invalid. I haven't independently rechecked every v1.5 and v3.0.5 location label.
+- Fixed an issue where people who had already unlocked the Rocket Base training room lost access to it after converting their save.
+- Added mappings for the completed Unown encounters, spectral Pokémon egg and eighth Johto badge when converting English v1.0 to Unofficial TRE v3.0.6. These particular mappings haven't been verified for the other versions.
+- Earlier Kanto story states, the two newly mapped forms in-game and a full converted-save playthrough still need testing.
 
-- **Save converter v3 update:** Fixed an issue where players who had unlocked the Rocket Base training room could lose access after converting their save. Giovanni's pending and completed cutscenes are handled separately. Earlier Kanto progression states still need further mapping.
+### Save converter v3
 
-- **Save converter v3:** English v1.0 Johto support, supported `.svs` extraction, extra caught-area and fossil Dex mappings, explicit seen-only boss omissions and the restored branded background-worker interface.
-- **Save converter v2 / RC2:** Offline loader fix, readable and JSON change reports, ability mapping and Nidoking X correction, first-load tile/elevator fixes, map and warp alignment.
-- **Localisation v2.1:** Guarded 3.06 ability renderer and badge-count ports, alongside applicable earlier 3.06 fixes. Exact 3.06 BPS and browser patcher are now provided separately.
+- Added support for English v1.0 Johto saves.
+- Added support for recovering your last in-game save from compatible .svs files.
+- Added more caught-location and fossil Pokédex mappings, with skipped seen-only boss entries listed in the report.
+- Restored the original converter interface and background worker.
+
+### Save converter v2 / RC2
+
+- Fixed the offline converter getting stuck on loading.
+- Added readable and JSON conversion reports.
+- Fixed ability changes (including Nidoking X).
+- Fixed incorrect map tiles on first load and a conversion error in empty rooms (including the elevator).
+- Accounted for changes to map and warp locations.
+
+### Localisation v2.1
+
+- Fixed ability description layout and the Continue screen badge count in v3.0.6.
+- Included earlier text and UI fixes where compatible.
+- Added a separate BPS patch for Unofficial TRE v3.0.6. The original patcher is still available if you want to choose individual fixes.
 
 ## Testing and bug reports
 
@@ -115,16 +139,11 @@ Full credit for the original game, story, world, maps, scripts, artwork, music, 
 
 Pokémon and related trademarks belong to their respective owners, including Nintendo, Game Freak and Creatures. Independent fan project, not endorsed by the original developers or Pokémon rights holders. Pyodide and CPython runtime notices are retained in the converter.
 
-**AI Usage Disclosure:** I developed these tools with human-directed assistance from AI tools, including implementation, ROM data comparison, changelog preparation and testing.
+**AI Usage Disclosure:** I've used AI tools to assist with the development of the save converter, localisation patch and website. This included implementation, ROM data comparison, changelogs and testing.
 
 <details>
 <summary>Repository maintenance</summary>
 
-The converter is integrated directly into the main website using the same underlying conversion engine. The original standalone offline download remains available. The legacy browser converter URL redirects to the integrated controls. Large runtime and standalone assets are stored in verified archive parts and assembled for GitHub Pages. See [build and release verification](docs/BUILD.md). No complete GBA ROM or personal save is committed. The converter's engine package contains sparse reference metadata and a fresh target save template, not complete playable reference ROMs or player saves.
+The converter is now on the main website. The offline version uses the same conversion engine, and the old converter link redirects to the new page. Large runtime and standalone assets are stored in verified archive parts and assembled for GitHub Pages. See [build and release verification](docs/BUILD.md). No complete GBA ROM or personal save is committed. The converter's engine package contains sparse reference metadata and a fresh target save template, not complete playable reference ROMs or player saves.
 
 </details>
-
-
-### Species and alternate form audit
-
-Aerodactyl-P (legacy ID 1304 → 1657), 262 additional previously unmapped IDs, and 10 corrected mappings are now supported. The converter resolves 1,378 of 1,394 allocated legacy species/form IDs. The remaining 16 are deliberately rejected rather than silently replacing or losing a form. The final Unown form is now matched exactly, and legacy Kabutops-P maps to ordinary Kabutops (identical art, stats and abilities; the target uses its normal gender ratio). See [the species/form audit](docs/SPECIES_FORM_AUDIT.md) for coverage, test results and known limitations.

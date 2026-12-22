@@ -1,7 +1,7 @@
 # Species and form coverage audit
 
-## Reported regression
-The player reported `Unmapped species 1304` for Aerodactyl-P. The old
+## Aerodactyl-P
+A player reported `Unmapped species 1304` for Aerodactyl-P. The old
 11-byte species name is truncated; the newer game spells it out. The
 source species 1304 has base stats 80/145/105/140/60/85, Rock/Dragon
 and ability 26 (Levitate). Target species **1657** is Aerodactyl-P with
@@ -9,10 +9,10 @@ the same stats/type and ability 26 in slot 0. Species 911 is a different,
 skeletal form and maps to target 1561. Neither maps to ordinary Aerodactyl.
 
 ## Coverage
-The legacy name matcher resolved 1,115 of 1,394 nonempty source records.
-The supplement resolves 1,378: 263 new mappings and 10 corrections to
-existing mappings (273 overrides total). These are allocated species
-records, not a claim that all are legitimately catchable. The exact
+The converter previously matched 1,115 of the 1,394 old species IDs.
+I've added 263 mappings and corrected 10 existing ones, bringing that to
+1,378 (273 explicit overrides in total). These are species records in the
+ROM. I haven't established whether every one of them can be caught in-game. The exact
 audited mappings and decision method are in
 [`species_form_mappings.json`](../scripts/species_form_mappings.json).
 Source and destination reference table hashes are checked before use.
@@ -86,8 +86,8 @@ discarding any Pokémon or replacing a form with its base form:
 | 1043, 1044 | Dialga-P / Palkia-P; no independently verified corresponding target custom forms. |
 | 1083–1096 | Old Pikachu costumes; corresponding target form slots are empty and the target native form list is different. |
 
-No player is instructed to release an unsupported Pokémon. Save conversion
-remains fail-closed if a matching form is unavailable.
+If you get an unmapped species error, please report it rather than release
+the Pokémon. The converter stops when it can't find a matching form.
 
 ## Validation
 The build tests all 1,378 mapped nonzero species across 24 encrypted record

@@ -2,7 +2,7 @@
 
 ## Scope
 
-Static ROM-script comparison and local save/container regression testing. No private player saves or full ROMs are included. The complete ROM pair inspected was official English Johto v1.0 (SHA-256 `560c746d5b9b123dae25879979a120a1985cbb032e329b336ddfac4e83b6a6b1`) and Unofficial TRE v3.0.6 (SHA-256 `5a02069e9e1166290eb84ea98835158c54a91987ff81d26c210832b238a077ca`). The full v3.0.4 target and v1.5 source ROMs were not available for this audit; sparse converter reference data does not retain all of these scripts.
+I compared the ROM scripts and tested the save changes locally. No private player saves or full ROMs are included. The complete ROM pair inspected was official English Johto v1.0 (SHA-256 `560c746d5b9b123dae25879979a120a1985cbb032e329b336ddfac4e83b6a6b1`) and Unofficial TRE v3.0.6 (SHA-256 `5a02069e9e1166290eb84ea98835158c54a91987ff81d26c210832b238a077ca`). The full v3.0.4 target and v1.5 source ROMs were not available for this audit; sparse converter reference data does not retain all of these scripts.
 
 ## Additional confirmed v1.0 → v3.0.6 mappings
 
@@ -14,7 +14,7 @@ Static ROM-script comparison and local save/container regression testing. No pri
 
 The three old states were omitted from an actual local converter report. A repair on the corresponding current v3.0.6 save changed only three payload bytes and two checksum bytes. All 28 selected sections were checksum-valid. No runtime playthrough has been performed.
 
-These are verified mappings for the inspected pair only. Do not add them unconditionally to the shared v3.0.4-format conversion pipeline until the original v1.5 and v3.0.4 reference semantics are checked, or a version-specific target path is implemented.
+I've only verified these three mappings for the v1.0 to v3.0.6 pair. The converter applies them when that profile is selected. Don't apply them to other profiles until the corresponding ROM scripts have been checked.
 
 ## Outstanding items
 
